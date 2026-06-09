@@ -1,0 +1,2437 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pin-Ni Chen - 2026 Portfolio</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: 引入優雅的襯線字體與現代無襯線字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* CSS 變數：鎖定高質感深色電影主題 */
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #141414;
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1aa;
+      --border-color: #27272a;
+      --overlay-bg: rgba(10, 10, 10, 0.45);
+      --card-bg: rgba(20, 20, 25, 0.7);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    h1, h2, h3, .font-serif-custom {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* 滾動淡入動畫 */
+    .reveal-content {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-active .reveal-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 分頁與分類切換顯示/隱藏的漸變動畫 */
+    .page-view, .gallery-view {
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* 燈箱展開與滑動容器動態 */
+    .slide-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .slide-item {
+      min-width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      user-select: none;
+    }
+
+    /* 💡 3D 翻書特效樣式 */
+    .book-wrap {
+      perspective: 1600px;
+      width: 100%;
+      max-width: 580px;
+      aspect-ratio: 16/10;
+    }
+    
+    .book-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    /* 滑鼠移上去時，整本書像封頁一樣翻轉 180 度露出背面 */
+    .book-wrap:hover .book-card {
+      transform: rotateY(-180deg);
+    }
+    
+    .book-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 30px 60px -15px rgba(0,0,0,0.9);
+    }
+    
+    .book-face-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden antialiased">
+
+  <!-- ================= 頂部極簡導覽列 (Navbar) ================= -->
+  <nav class="fixed top-0 left-0 w-full z-40 transition-all duration-500 border-b border-transparent backdrop-blur-md bg-opacity-40 py-6" id="navbar">
+    <div class="max-w-full mx-auto px-6 md:px-16 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="#" onclick="showPage('home')" class="text-lg md:text-xl font-serif-custom tracking-[0.25em] uppercase font-bold hover:opacity-80 transition" id="nav-logo" style="color: var(--text-primary)">
+        陳品霓
+      </a>
+      
+      <!-- 選單連結 -->
+      <div class="flex items-center space-x-8 text-[11px] tracking-[0.2em] uppercase" id="nav-links" style="color: var(--text-secondary)">
+        <a href="#" onclick="showPage('home')" class="hover:text-white transition duration-300 hover:underline underline-offset-4">HOME</a>
+        <a href="#about" onclick="showPage('home'); setTimeout(() => { document.getElementById('about').scrollIntoView(); }, 100)" class="hover:text-white transition duration-300 hover:underline underline-offset-4">ABOUT</a>
+        <a href="#" onclick="showPage('portfolio')" class="hover:text-white transition duration-300 hover:underline underline-offset-4">PORTFOLIO</a>
+        <a href="#contact" onclick="showPage('home'); setTimeout(() => { document.getElementById('contact').scrollIntoView(); }, 100)" class="hover:text-white transition duration-300 hover:underline underline-offset-4">CONTACT</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ======================================================= -->
+  <!--               分頁一：主頁面 (HOME PAGE)                  -->
+  <!-- ======================================================= -->
+  <div id="page-home" class="page-view opacity-100 block">
+    
+    <!-- ================= 首頁滿版封面大圖 (Hero Section) ================= -->
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden" id="hero">
+      <div id="hero-bg" class="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-[4000ms] ease-out" 
+           style="background-image: url('./image/first.jpg');">
+      </div>
+      <div class="absolute inset-0 transition-colors duration-500" style="background-color: var(--overlay-bg)"></div>
+
+      <!-- 首頁文字與內容 -->
+      <div class="relative z-10 text-center px-6 max-w-4xl">
+        <p class="text-white/60 tracking-[0.5em] uppercase text-[10px] md:text-xs mb-6 animate-pulse" id="hero-tag">
+          2026 PORTFOLIO
+        </p>
+        <h1 class="text-5xl md:text-9xl text-white font-extralight tracking-wide leading-none mb-8" id="hero-title">
+          陳品霓
+        </h1>
+        <p class="text-white/80 font-light text-sm md:text-lg max-w-xl mx-auto leading-relaxed" id="hero-subtitle">
+          元智大學 資訊傳播學系設計組
+        </p>
+      </div>
+
+      <!-- 往下滾動提示器 -->
+      <a href="#work-section-1" class="absolute bottom-12 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center group cursor-pointer">
+        <span class="text-white/40 group-hover:text-white text-[9px] tracking-[0.3em] uppercase mb-3 transition duration-300">SCROLL</span>
+        <div class="w-[1px] h-10 bg-white/20 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-full h-1/2 bg-white animate-bounce"></div>
+        </div>
+      </a>
+    </section>
+
+    <!-- ================= 精選作品 1 (平面設計) ================= -->
+    <section id="work-section-1" class="relative h-screen w-full flex items-end justify-start overflow-hidden reveal-container">
+      <div class="absolute inset-0 overflow-hidden group">
+        <img id="work1-img" src="./image/沙第一張.jpg" 
+             alt="沙的餐桌計畫" 
+             class="w-full h-full object-cover transition-transform duration-[3000ms] group-hover:scale-105">
+        <div class="absolute inset-0 transition-colors duration-500" style="background-color: var(--overlay-bg)"></div>
+      </div>
+
+      <!-- 浮動文字卡片 -->
+      <div class="relative z-10 m-6 md:m-16 max-w-lg p-8 md:p-12 backdrop-blur-md rounded-xl shadow-2xl reveal-content border transition-all duration-500" 
+           style="background-color: var(--card-bg); border-color: var(--border-color)">
+        <span class="text-[10px] tracking-[0.3em] uppercase opacity-50 block mb-4">01 / 平面設計</span>
+        <h3 class="text-3xl md:text-4xl font-light tracking-wide mb-4" id="work1-title" style="color: var(--text-primary)">
+          沙的餐桌計畫
+        </h3>
+        <p class="text-xs md:text-sm leading-relaxed font-light mb-6" id="work1-desc" style="color: var(--text-secondary)">
+          透過擬真的插畫風格構成一場虛構的沙地飲食提案，將沙轉化為食材意象，探索荒原再生的可能。
+        </p>
+        <div>
+          <a href="#" onclick="openCategoryFromHome('graphic')" class="inline-flex items-center gap-2 text-[10px] tracking-widest uppercase hover:opacity-70 transition border-b pb-1" style="color: var(--text-primary); border-color: var(--text-secondary)">
+            READ MORE
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 精選作品 2 (角色與造型) ================= -->
+    <section id="work-section-2" class="relative h-screen w-full flex items-end justify-end overflow-hidden reveal-container">
+      <div class="absolute inset-0 overflow-hidden group">
+        <img id="work2-img" src="./image/ip.jpg" 
+             alt="被修補者" 
+             class="w-full h-full object-cover transition-transform duration-[3000ms] group-hover:scale-105">
+        <div class="absolute inset-0 transition-colors duration-500" style="background-color: var(--overlay-bg)"></div>
+      </div>
+
+      <!-- 浮動文字卡片 -->
+      <div class="relative z-10 m-6 md:m-16 max-w-lg p-8 md:p-12 backdrop-blur-md rounded-xl shadow-2xl reveal-content border transition-all duration-500" 
+           style="background-color: var(--card-bg); border-color: var(--border-color)">
+        <span class="text-[10px] tracking-[0.3em] uppercase opacity-50 block mb-4">02 / 角色與造型</span>
+        <h3 class="text-3xl md:text-4xl font-light tracking-wide mb-4" id="work2-title" style="color: var(--text-primary)">
+          被修補者
+        </h3>
+        <p class="text-xs md:text-sm leading-relaxed font-light mb-6" id="work2-desc" style="color: var(--text-secondary)">
+          在塵封已久的閣樓角落，時間早已遺忘了這群壞掉的玩偶。它們曾擁有柔軟的長耳、明亮的雙眼與完整的靈魂，直到被世界丟棄的那一天。
+        </p>
+        <div>
+          <a href="#" onclick="openCategoryFromHome('character')" class="inline-flex items-center gap-2 text-[10px] tracking-widest uppercase hover:opacity-70 transition border-b pb-1" style="color: var(--text-primary); border-color: var(--text-secondary)">
+            READ MORE
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 精選作品 3 (3D動畫) ================= -->
+    <section id="work-section-3" class="relative h-screen w-full flex items-end justify-start overflow-hidden reveal-container">
+      <div class="absolute inset-0 overflow-hidden group">
+        <img id="work3-img" src="./image/3d.png" 
+             alt="不速之客" 
+             class="w-full h-full object-cover transition-transform duration-[3000ms] group-hover:scale-105">
+        <div class="absolute inset-0 transition-colors duration-500" style="background-color: var(--overlay-bg)"></div>
+      </div>
+
+      <!-- 浮動文字卡片 -->
+      <div class="relative z-10 m-6 md:m-16 max-w-lg p-8 md:p-12 backdrop-blur-md rounded-xl shadow-2xl reveal-content border transition-all duration-500" 
+           style="background-color: var(--card-bg); border-color: var(--border-color)">
+        <span class="text-[10px] tracking-[0.3em] uppercase opacity-50 block mb-4">03 / 3D動畫</span>
+        <h3 class="text-3xl md:text-4xl font-light tracking-wide mb-4" id="work3-title" style="color: var(--text-primary)">
+          不速之客
+        </h3>
+        <p class="text-xs md:text-sm leading-relaxed font-light mb-6" id="work3-desc" style="color: var(--text-secondary)">
+          在寧靜的森林深處，一隻小狐狸正為了修繕與擴建自己的小木屋忙碌著。
+        </p>
+        <div>
+          <a href="#" onclick="openCategoryFromHome('animation')" class="inline-flex items-center gap-2 text-[10px] tracking-widest uppercase hover:opacity-70 transition border-b pb-1" style="color: var(--text-primary); border-color: var(--text-secondary)">
+            READ MORE
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 關於我們 (About Section) ================= -->
+    <section id="about" class="py-32 px-6 md:px-16" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color)">
+      <div class="max-w-4xl mx-auto text-center space-y-6">
+        <p class="text-[10px] uppercase tracking-[0.4em] opacity-50">— ABOUT ME —</p>
+        <p class="text-sm md:text-base leading-relaxed font-light max-w-2xl mx-auto" style="color: var(--text-secondary)">
+          我是陳品霓，就讀元智大學資傳系三年級。在多學科的學習環境下，我喜歡接觸不同領域並學習新技能，目前具備含平面設計、3D 建模與動態影像處理等不同軟體的執行能力。三年的餐飲服務背景，培養了我應對高節奏環境的抗壓性與溝通能力。我重視工作效率與邏輯，具備良好的應變能力與問題解決能力。
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= 頁尾 / 聯絡我們 (Footer) ================= -->
+    <footer id="contact" class="py-24 px-6 md:px-16 text-center space-y-16 max-w-7xl mx-auto">
+      <div class="space-y-6">
+        <h2 class="text-4xl md:text-6xl font-light font-serif-custom" style="color: var(--text-primary)">Contact</h2>
+      </div>
+      
+      <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-16 text-sm">
+        <a href="mailto:nini.iny0811@gmail.com" class="border-b border-transparent hover:border-current py-1 transition duration-300 flex items-center gap-2" style="color: var(--text-primary)">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+          nini.iny0811@gmail.com
+        </a>
+        <a href="tel:0908305817" class="border-b border-transparent hover:border-current py-1 transition duration-300 flex items-center gap-2" style="color: var(--text-primary)">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+          0908-305-817
+        </a>
+      </div>
+
+      <div class="pt-16 border-t text-[10px] tracking-[0.2em] opacity-40 uppercase" style="border-color: var(--border-color); color: var(--text-secondary)">
+        © <span id="year">2026</span> Chen Pin-Ni Portfolio. All rights reserved.
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- ======================================================= -->
+  <!--             分頁二：全新作品集分類分頁 (PORTFOLIO HUB)      -->
+  <!-- ======================================================= -->
+  <div id="page-portfolio" class="page-view opacity-0 hidden pt-28 min-h-screen pb-24 px-6 md:px-16" style="background-color: var(--bg-primary);">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- 頂部大標題 -->
+      <div class="mb-12 flex justify-between items-end border-b pb-8 animate-fade-in" style="border-color: var(--border-color)">
+        <div>
+          <p class="text-[10px] tracking-[0.4em] opacity-50 uppercase mb-2">— PORTFOLIO —</p>
+          <h2 class="text-4xl md:text-5xl font-light font-serif-custom" style="color: var(--text-primary)">作品領域 / Categories</h2>
+        </div>
+        <!-- 返回首頁按鈕 -->
+        <button onclick="showPage('home')" class="text-xs tracking-widest uppercase py-2 px-4 rounded border hover:bg-white hover:text-black transition duration-300" style="border-color: var(--border-color)">
+          ← Back to Home
+        </button>
+      </div>
+
+      <!-- 依照作品數量規劃切片卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 transition-all duration-500 ease-in-out" id="portfolio-categories-grid">
+        
+        <!-- 1. 平面設計 (2 Slices - 2 Works) -->
+        <div onclick="openGallery('graphic')" class="group relative h-[360px] overflow-hidden rounded-2xl cursor-pointer border border-neutral-800 transition-all duration-500 hover:border-neutral-600">
+          <div class="absolute inset-0 flex w-full h-full gap-[2px]">
+            <div class="w-1/2 h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" 
+                 style="background-image: url('./image/沙第一張.jpg');"></div>
+            <div class="w-1/2 h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" 
+                 style="background-image: url('./image/pop_mockup.jpg'); transition-delay: 80ms;"></div>
+          </div>
+          <div class="absolute inset-0 bg-black/65 transition-colors duration-500 group-hover:bg-black/45 z-10"></div>
+          
+          <div class="absolute inset-0 p-8 flex flex-col justify-between z-20">
+            <span class="text-xs font-serif-custom italic opacity-50 text-white tracking-[0.2em]">01 / CATEGORY</span>
+            <div>
+              <h3 class="text-3xl font-light tracking-wide text-white mb-2">平面設計</h3>
+              <p class="text-xs text-white/60 tracking-[0.1em]">Graphic Design</p>
+            </div>
+            <span class="text-[10px] tracking-widest uppercase text-white/80 border-b border-white/20 self-start pb-1 transition-all group-hover:border-white/60">View Works →</span>
+          </div>
+        </div>
+
+        <!-- 2. 角色與造型 (3 Slices - 3 Works) -->
+        <div onclick="openGallery('character')" class="group relative h-[360px] overflow-hidden rounded-2xl cursor-pointer border border-neutral-800 transition-all duration-500 hover:border-neutral-600">
+          <div class="absolute inset-0 flex w-full h-full gap-[2px]">
+            <div class="w-1/3 h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" 
+                 style="background-image: url('./image/ip.jpg');"></div>
+            <div class="w-1/3 h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" 
+                 style="background-image: url('./image/撲克.jpg'); transition-delay: 60ms;"></div>
+            <div class="w-1/3 h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" 
+                 style="background-image: url('./image/pumpkin.jpg'); transition-delay: 120ms;"></div>
+          </div>
+          <div class="absolute inset-0 bg-black/65 transition-colors duration-500 group-hover:bg-black/45 z-10"></div>
+          
+          <div class="absolute inset-0 p-8 flex flex-col justify-between z-20">
+            <span class="text-xs font-serif-custom italic opacity-50 text-white tracking-[0.2em]">02 / CATEGORY</span>
+            <div>
+              <h3 class="text-3xl font-light tracking-wide text-white mb-2">角色與造型</h3>
+              <p class="text-xs text-white/60 tracking-[0.1em]">Character Design</p>
+            </div>
+            <span class="text-[10px] tracking-widest uppercase text-white/80 border-b border-white/20 self-start pb-1 transition-all group-hover:border-white/60">View Works →</span>
+          </div>
+        </div>
+
+        <!-- 3. 3D動畫 (1 Slice - 1 Work) -->
+        <div onclick="openGallery('animation')" class="group relative h-[360px] overflow-hidden rounded-2xl cursor-pointer border border-neutral-800 transition-all duration-500 hover:border-neutral-600">
+          <div class="absolute inset-0 w-full h-full">
+            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" 
+                 style="background-image: url('./image/3d.png');"></div>
+          </div>
+          <div class="absolute inset-0 bg-black/65 transition-colors duration-500 group-hover:bg-black/45 z-10"></div>
+          
+          <div class="absolute inset-0 p-8 flex flex-col justify-between z-20">
+            <span class="text-xs font-serif-custom italic opacity-50 text-white tracking-[0.2em]">03 / CATEGORY</span>
+            <div>
+              <h3 class="text-3xl font-light tracking-wide text-white mb-2">3D動畫</h3>
+              <p class="text-xs text-white/60 tracking-[0.1em]">3D Animation</p>
+            </div>
+            <span class="text-[10px] tracking-widest uppercase text-white/80 border-b border-white/40 self-start pb-1 transition-all group-hover:border-white/60">View Works →</span>
+          </div>
+        </div>
+
+        <!-- 4. UI/UX (1 Slice - 1 Work) -->
+        <div onclick="openGallery('uiux')" class="group relative h-[360px] overflow-hidden rounded-2xl cursor-pointer border border-neutral-800 transition-all duration-500 hover:border-neutral-600">
+          <div class="absolute inset-0 w-full h-full">
+            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" 
+                 style="background-image: url('./image/UIUX.jpg');"></div>
+          </div>
+          <div class="absolute inset-0 bg-black/65 transition-colors duration-500 group-hover:bg-black/45 z-10"></div>
+          
+          <div class="absolute inset-0 p-8 flex flex-col justify-between z-20">
+            <span class="text-xs font-serif-custom italic opacity-50 text-white tracking-[0.2em]">04 / CATEGORY</span>
+            <div>
+              <h3 class="text-3xl font-light tracking-wide text-white mb-2">UI/UX</h3>
+              <p class="text-xs text-white/60 tracking-[0.1em]">User Interface & Experience</p>
+            </div>
+            <span class="text-[10px] tracking-widest uppercase text-white/80 border-b border-white/20 self-start pb-1 transition-all group-hover:border-white/60">View Works →</span>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ======================================================= -->
+      <!--             各分類的「獨立大畫廊」(Sub-Galleries)      -->
+      <!-- ======================================================= -->
+
+      <!-- 1. 平面設計獨立畫廊 (Graphic Gallery - 2 Works) -->
+      <div id="gallery-graphic" class="gallery-view hidden opacity-0 space-y-12">
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center border-b pb-6 gap-4" style="border-color: var(--border-color)">
+          <div>
+            <h4 class="text-3xl font-light font-serif-custom" style="color: var(--text-primary)">平面設計 / Graphic</h4>
+            <p class="text-xs mt-1" style="color: var(--text-secondary)">沙的餐桌計畫、POP-SYNC</p>
+          </div>
+          <button onclick="closeGallery('graphic')" class="text-xs tracking-widest uppercase py-2.5 px-6 rounded border hover:bg-white hover:text-black transition self-start md:self-auto" style="border-color: var(--border-color)">
+            ← Back to Categories
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- 平面作品 1：💡 點擊後開啟「沙的餐桌計畫」沉浸多圖頁面 -->
+          <div class="group rounded-xl overflow-hidden border cursor-pointer" style="border-color: var(--border-color)" onclick="openProjectDetail('sand-table')">
+            <div class="overflow-hidden h-64 bg-neutral-900">
+              <img src="./image/沙第一張.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="平面設計作品">
+            </div>
+            <div class="p-6" style="background-color: var(--bg-secondary)">
+              <h5 class="font-bold text-sm" style="color: var(--text-primary)">沙的餐桌計畫</h5>
+              <p class="text-xs opacity-60 mt-1" style="color: var(--text-secondary)">2025 第 34 屆時報金犢獎 ─ 大漠之家公益廣告設計優勝</p>
+            </div>
+          </div>
+          
+          <!-- 平面作品 2：💡 點擊後開啟「POP-SYNC」沉浸多圖頁面 -->
+          <div class="group rounded-xl overflow-hidden border cursor-pointer" style="border-color: var(--border-color)" onclick="openProjectDetail('pop-sync')">
+            <div class="overflow-hidden h-64 bg-neutral-900">
+              <img src="./image/pop_mockup.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="平面設計作品">
+            </div>
+            <div class="p-6" style="background-color: var(--bg-secondary)">
+              <h5 class="font-bold text-sm" style="color: var(--text-primary)">POP-SYNC 視覺海報</h5>
+              <p class="text-xs opacity-60 mt-1" style="color: var(--text-secondary)">CONCEPT REBRANDING: BOYNEXTDOOR</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 角色與造型獨立畫廊 (Character Gallery - 3 Works) -->
+      <div id="gallery-character" class="gallery-view hidden opacity-0 space-y-12">
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center border-b pb-6 gap-4" style="border-color: var(--border-color)">
+          <div>
+            <h4 class="text-3xl font-light font-serif-custom" style="color: var(--text-primary)">角色與造型 / Character Design</h4>
+            <p class="text-xs mt-1" style="color: var(--text-secondary)">被修補者、解構時空、幾何畸變</p>
+          </div>
+          <button onclick="closeGallery('character')" class="text-xs tracking-widest uppercase py-2.5 px-6 rounded border hover:bg-white hover:text-black transition self-start md:self-auto" style="border-color: var(--border-color)">
+            ← Back to Categories
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- 角色作品 1：💡 點擊後開啟「被修補者」專屬詳情頁面 -->
+          <div class="group rounded-xl overflow-hidden border cursor-pointer" style="border-color: var(--border-color)" onclick="openProjectDetail('repaired-dolls')">
+            <div class="overflow-hidden h-64 bg-neutral-900">
+              <img src="./image/ip.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="角色造型作品">
+            </div>
+            <div class="p-6" style="background-color: var(--bg-secondary)">
+              <h5 class="font-bold text-sm" style="color: var(--text-primary)">被修補者</h5>
+              <p class="text-xs opacity-60 mt-1" style="color: var(--text-secondary)">我們無法選擇如何被損壞，但可以決定如何被修補。</p>
+            </div>
+          </div>
+
+          <!-- 角色作品 2 -->
+          <div class="group rounded-xl overflow-hidden border cursor-pointer" style="border-color: var(--border-color)" onclick="openProjectDetail('deconstruct-time')">
+            <div class="overflow-hidden h-64 bg-neutral-900">
+              <img src="./image/撲克.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="角色造型作品">
+            </div>
+            <div class="p-6" style="background-color: var(--bg-secondary)">
+              <h5 class="font-bold text-sm" style="color: var(--text-primary)">解構時空</h5>
+              <p class="text-xs opacity-60 mt-1" style="color: var(--text-secondary)">以懷錶為核心，尋找繁雜元素與留白間的平衡。</p>
+            </div>
+          </div>
+
+          <!-- 角色作品 3 -->
+          <div class="group rounded-xl overflow-hidden border cursor-pointer" style="border-color: var(--border-color)" onclick="openProjectDetail('geometric-aberration')">
+            <div class="overflow-hidden h-64 bg-neutral-900">
+              <img src="./image/pumpkin.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="角色造型作品">
+            </div>
+            <div class="p-6" style="background-color: var(--bg-secondary)">
+              <h5 class="font-bold text-sm" style="color: var(--text-primary)">幾何畸變</h5>
+              <p class="text-xs opacity-60 mt-1" style="color: var(--text-secondary)">GEOMETRIC ABERRATION</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 3D動畫獨立畫廊 (Animation Gallery - 1 Work) -->
+      <div id="gallery-animation" class="gallery-view hidden opacity-0 space-y-12">
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center border-b pb-6 gap-4" style="border-color: var(--border-color)">
+          <div>
+            <h4 class="text-3xl font-light font-serif-custom" style="color: var(--text-primary)">3D動畫 / 3D Animation</h4>
+            <p class="text-xs mt-1" style="color: var(--text-secondary)">不速之客</p>
+          </div>
+          <button onclick="closeGallery('animation')" class="text-xs tracking-widest uppercase py-2.5 px-6 rounded border hover:bg-white hover:text-black transition self-start md:self-auto" style="border-color: var(--border-color)">
+            ← Back to Categories
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- 動畫作品 1 -->
+          <div class="group rounded-xl overflow-hidden border cursor-pointer" style="border-color: var(--border-color)" onclick="openProjectDetail('uninvited-guest')">
+            <div class="overflow-hidden h-64 bg-neutral-900">
+              <img src="./image/3d.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="3D動畫作品">
+            </div>
+            <div class="p-6" style="background-color: var(--bg-secondary)">
+              <h5 class="font-bold text-sm" style="color: var(--text-primary)">不速之客</h5>
+              <p class="text-xs opacity-60 mt-1" style="color: var(--text-secondary)">在寧靜的森林深處，一隻小狐狸正為了修繕與擴建自己的小木屋忙碌著。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. UI/UX 獨立畫廊 (UI/UX Gallery - 1 Work) -->
+      <div id="gallery-uiux" class="gallery-view hidden opacity-0 space-y-12">
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center border-b pb-6 gap-4" style="border-color: var(--border-color)">
+          <div>
+            <h4 class="text-3xl font-light font-serif-custom" style="color: var(--text-primary)">UI/UX / User Interface & Experience</h4>
+            <p class="text-xs mt-1" style="color: var(--text-secondary)">YouBike App</p>
+          </div>
+          <button onclick="closeGallery('uiux')" class="text-xs tracking-widest uppercase py-2.5 px-6 rounded border hover:bg-white hover:text-black transition self-start md:self-auto" style="border-color: var(--border-color)">
+            ← Back to Categories
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="group rounded-xl overflow-hidden border cursor-pointer" style="border-color: var(--border-color)" onclick="openProjectDetail('youbike-app')">
+            <div class="overflow-hidden h-64 bg-neutral-900">
+              <img src="./image/UIUX.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="UI/UX作品">
+            </div>
+            <div class="p-6" style="background-color: var(--bg-secondary)">
+              <h5 class="font-bold text-sm" style="color: var(--text-primary)">YouBike App</h5>
+              <p class="text-xs opacity-60 mt-1" style="color: var(--text-secondary)">設計目標：在最短時間內做出要去哪個站點借車的決定。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- 💡 獨立專案多圖詳情展示頁 (Project Detail Overlay Page) -->
+  <!-- 💡 核心優化：將背景徹底修改為純實心黑色，並完全移除毛玻璃模糊，解決背景透出上一頁糊糊圖案的問題 -->
+  <div id="project-detail-view" class="fixed inset-0 z-50 bg-[#0a0a0a] hidden opacity-0 transition-all duration-500 overflow-y-auto snap-y snap-mandatory scroll-smooth">
+    
+    <!-- 💡 懸浮式極簡返回按鈕 -->
+    <button onclick="closeProjectDetail()" class="fixed top-6 left-6 z-[60] flex items-center gap-2 text-[10px] tracking-[0.25em] uppercase py-3 px-6 bg-black/60 backdrop-blur-md text-white/80 hover:text-white rounded-full border border-neutral-800 hover:border-neutral-600 hover:bg-neutral-900 transition duration-300 shadow-2xl">
+      ← Back
+    </button>
+
+    <div id="detail-content-area" class="w-full h-full">
+      <!-- 這裡的內容會由 JavaScript 根據點擊的作品動態載入 -->
+    </div>
+  </div>
+
+
+  <!-- ======================================================= -->
+  <!--        💡 升級版：大圖滑動與點擊進階燈箱元件 (Lightbox Carousel)  -->
+  <!-- ======================================================= -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-lg hidden opacity-0 transition-opacity duration-300 flex flex-col justify-between items-center py-8 px-4">
+    
+    <!-- 頂部控制欄 -->
+    <div class="w-full max-w-7xl flex justify-end items-center z-50 px-4">
+      <button onclick="closeLightbox()" class="p-3 text-white/70 hover:text-white hover:bg-white/10 rounded-full transition duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    
+    <!-- 中間滑動主舞台 -->
+    <div class="relative w-full max-w-5xl flex-1 flex items-center justify-center overflow-hidden my-4" id="lightbox-stage">
+      
+      <!-- 左側點擊箭頭 -->
+      <button id="lightbox-prev" onclick="prevSlide()" class="absolute left-2 md:left-6 p-3 bg-black/35 hover:bg-white/10 text-white/70 hover:text-white rounded-full transition duration-300 z-50">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <!-- 💡 滑軌軌道 (Slide Track) -->
+      <div id="slide-track" class="slide-track">
+        <!-- 幻燈片會由 JS 動態渲染生成 -->
+      </div>
+
+      <!-- 右側點擊箭頭 -->
+      <button id="lightbox-next" onclick="nextSlide()" class="absolute right-2 md:right-6 p-3 bg-black/35 hover:bg-white/10 text-white/70 hover:text-white rounded-full transition duration-300 z-50">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 底部資訊與圓點進度指示器 -->
+    <div class="w-full max-w-xl text-center space-y-4 z-50 px-4">
+      <div class="flex justify-center items-center gap-2.5" id="lightbox-dots">
+        <!-- 進度點由 JS 動態生成 -->
+      </div>
+      <div class="space-y-1">
+        <h4 id="lightbox-title" class="text-lg md:text-xl font-light text-white font-serif-custom tracking-wider"></h4>
+        <p id="lightbox-desc" class="text-xs text-white/60 leading-relaxed font-light"></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================= -->
+  <!--                      JavaScript 控制                     -->
+  <!-- ======================================================= -->
+  <script>
+    // 幻燈片共享狀態變數
+    let currentSlides = [];
+    let currentSlideIndex = 0;
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    // 1. 初始化 DOM 與滾動偵測
+    document.addEventListener("DOMContentLoaded", () => {
+      // 動態更新當前年份
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // 導覽列滾動陰影 & 背景轉變
+      window.addEventListener("scroll", () => {
+        const navbar = document.getElementById("navbar");
+        if (window.scrollY > 80) {
+          navbar.classList.add("bg-neutral-900/40", "shadow-sm", "py-4");
+          navbar.classList.remove("py-6");
+        } else {
+          navbar.classList.remove("bg-neutral-900/40", "shadow-sm", "py-4");
+          navbar.classList.add("py-6");
+        }
+      });
+
+      // 滾動漸顯 IntersectionObserver
+      const revealContainers = document.querySelectorAll(".reveal-container");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("reveal-active");
+          } else {
+            entry.target.classList.remove("reveal-active");
+          }
+        });
+      }, {
+        threshold: 0.15
+      });
+
+      revealContainers.forEach(container => observer.observe(container));
+
+      // 註冊 ESC 按鍵關閉燈箱與專案詳情，以及鍵盤左右箭頭換頁
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeProjectDetail();
+        } else if (e.key === 'ArrowRight' && !document.getElementById('lightbox').classList.contains('hidden')) {
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' && !document.getElementById('lightbox').classList.contains('hidden')) {
+          prevSlide();
+        }
+      });
+
+      // 註冊移動端觸控滑動手勢
+      const stage = document.getElementById('lightbox-stage');
+      stage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipeGesture();
+      }, { passive: true });
+
+      // 💡 被修補者：專案詳情頁垂直滾動監聽 (動態更新右側垂直定位指示器與橫向軌道)
+      const detailView = document.getElementById('project-detail-view');
+      detailView.addEventListener("scroll", () => {
+        const dots = document.querySelectorAll('.repaired-indicator-dot');
+        const fillBar = document.getElementById('repaired-fill-bar');
+        if (dots.length === 0) return; // 僅在被修補者開啟時生效
+
+        const scrollTop = detailView.scrollTop;
+        const height = detailView.clientHeight || window.innerHeight;
+        const currentActive = Math.round(scrollTop / height);
+
+        // 更新圓點點亮狀態
+        dots.forEach((dot, index) => {
+          if (index === currentActive) {
+            dot.classList.remove('bg-white/20');
+            dot.classList.add('bg-emerald-400', 'scale-125');
+          } else {
+            dot.classList.add('bg-white/20');
+            dot.classList.remove('bg-emerald-400', 'scale-125');
+          }
+        });
+
+        // 💡 更新垂直進度條的填充高度
+        if (fillBar) {
+          const maxScroll = detailView.scrollHeight - height;
+          const pct = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
+          fillBar.style.height = `${pct}%`;
+        }
+      });
+    });
+
+    // 2. 手勢辨識
+    function handleSwipeGesture() {
+      const threshold = 50; // 最低滑動像素
+      if (touchStartX - touchEndX > threshold) {
+        nextSlide(); // 向左滑 -> 下一張
+      } else if (touchEndX - touchStartX > threshold) {
+        prevSlide(); // 向右滑 -> 上一張
+      }
+    }
+
+    // 3. 分頁切換核心邏輯
+    function showPage(pageId) {
+      const homePage = document.getElementById('page-home');
+      const portfolioPage = document.getElementById('page-portfolio');
+      
+      // 當切換分頁時，回到最頂部
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // 當我們點切換主分頁時，關閉已打開的子畫廊，恢復分類網格
+      resetAllGalleries();
+      closeProjectDetail();
+
+      if (pageId === 'home') {
+        portfolioPage.classList.add('opacity-0');
+        setTimeout(() => {
+          portfolioPage.classList.add('hidden');
+          homePage.classList.remove('hidden');
+          setTimeout(() => {
+            homePage.classList.add('opacity-100');
+            homePage.classList.remove('opacity-0');
+          }, 50);
+        }, 300);
+      } else if (pageId === 'portfolio') {
+        homePage.classList.add('opacity-0');
+        setTimeout(() => {
+          homePage.classList.add('hidden');
+          portfolioPage.classList.remove('hidden');
+          setTimeout(() => {
+            portfolioPage.classList.add('opacity-100');
+            portfolioPage.classList.remove('opacity-0');
+          }, 50);
+        }, 300);
+      }
+    }
+
+    // 4. 重設並關閉所有子畫廊，回歸四大分類方格狀態
+    function resetAllGalleries() {
+      const galleries = ['graphic', 'character', 'animation', 'uiux'];
+      galleries.forEach(g => {
+        const item = document.getElementById(`gallery-${g}`);
+        if (item) {
+          item.classList.add('hidden', 'opacity-0');
+        }
+      });
+      const grid = document.getElementById('portfolio-categories-grid');
+      if (grid) {
+        grid.classList.remove('hidden', 'opacity-0', 'scale-95');
+        grid.classList.add('grid', 'opacity-100');
+      }
+    }
+
+    // 5. 打開子畫廊資料夾的「原地無縫遮罩切換」
+    function openGallery(catId) {
+      const grid = document.getElementById('portfolio-categories-grid');
+      const targetGallery = document.getElementById(`gallery-${catId}`);
+      
+      if (!grid || !targetGallery) return;
+
+      grid.classList.add('opacity-0', 'scale-95');
+      
+      setTimeout(() => {
+        grid.classList.add('hidden');
+        grid.classList.remove('grid');
+
+        targetGallery.classList.remove('hidden');
+        setTimeout(() => {
+          targetGallery.classList.add('opacity-100');
+          targetGallery.classList.remove('opacity-0');
+          targetGallery.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+      }, 400);
+    }
+
+    // 6. 關閉當前子畫廊，退回到四大分類
+    function closeGallery(catId) {
+      const grid = document.getElementById('portfolio-categories-grid');
+      const currentGallery = document.getElementById(`gallery-${catId}`);
+
+      if (!grid || !currentGallery) return;
+
+      currentGallery.classList.add('opacity-0');
+      
+      setTimeout(() => {
+        currentGallery.classList.add('hidden');
+
+        grid.classList.remove('hidden');
+        grid.classList.add('grid');
+        setTimeout(() => {
+          grid.classList.remove('opacity-0', 'scale-95');
+          grid.classList.add('opacity-100');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 50);
+      }, 400);
+    }
+
+    // 7. 從首頁點擊 "READ MORE" 自動切換分頁並原地進入畫廊
+    function openCategoryFromHome(catId) {
+      showPage('portfolio');
+      setTimeout(() => {
+        openGallery(catId);
+      }, 500);
+    }
+
+
+    // ==========================================
+    //      💡 大圖滑動藝廊燈箱控制邏輯
+    // ==========================================
+    
+    // 開啟「多圖滑動藝廊」 (用於系列作品及 Mockup)
+    function openLightbox(slidesArray, startIndex = 0) {
+      currentSlides = slidesArray;
+      currentSlideIndex = startIndex;
+      
+      const lightbox = document.getElementById('lightbox');
+      const track = document.getElementById('slide-track');
+      
+      // 1. 動態渲染所有的圖片到軌道內
+      track.innerHTML = '';
+      currentSlides.forEach(slide => {
+        const slideDiv = document.createElement('div');
+        slideDiv.className = 'slide-item';
+        slideDiv.innerHTML = `
+          <img src="${slide.src}" 
+               onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=1200&q=80'"
+               class="max-w-full max-h-[55vh] md:max-h-[65vh] object-contain rounded-xl md:rounded-2xl shadow-2xl pointer-events-none" 
+               alt="${slide.title}">
+        `;
+        track.appendChild(slideDiv);
+      });
+
+      // 2. 顯示燈箱
+      lightbox.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden'); // 鎖定背景捲軸
+      setTimeout(() => {
+        lightbox.classList.add('opacity-100');
+        updateSlidePosition(true); // 即時跳轉，不觸發第一次的滑動過渡
+      }, 50);
+    }
+
+    // 開啟「單張圖片大燈箱」 (傳統 Lightbox 支援其他作品，無任何滑動機制與箭頭)
+    function openLightboxSingle(imgSrc, title, desc) {
+      const singleSlide = [{ src: imgSrc, title: title, desc: desc }];
+      openLightbox(singleSlide, 0);
+    }
+
+    // 更新圖片的位置及文字說明
+    function updateSlidePosition(instant = false) {
+      const track = document.getElementById('slide-track');
+      const titleEl = document.getElementById('lightbox-title');
+      const descEl = document.getElementById('lightbox-desc');
+      const prevBtn = document.getElementById('lightbox-prev');
+      const nextBtn = document.getElementById('lightbox-next');
+
+      // 平移滑動
+      if (instant) {
+        track.style.transition = 'none';
+      } else {
+        track.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+      }
+      track.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+
+      // 渲染底部文字
+      const activeSlide = currentSlides[currentSlideIndex];
+      titleEl.textContent = activeSlide.title || '';
+      descEl.textContent = activeSlide.desc || '';
+
+      // 顯示/隱藏箭頭 (單圖則全部隱藏，多圖則顯示箭頭)
+      if (currentSlides.length <= 1) {
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+      } else {
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+      }
+
+      // 動態更新點進度條
+      renderDots();
+    }
+
+    // 渲染底部圓點進度指示器
+    function renderDots() {
+      const dotsContainer = document.getElementById('lightbox-dots');
+      dotsContainer.innerHTML = '';
+      
+      if (currentSlides.length <= 1) return; // 單圖不顯示圓點
+
+      currentSlides.forEach((slide, idx) => {
+        const dot = document.createElement('button');
+        dot.className = `w-1.5 h-1.5 rounded-full transition-all duration-300 ${idx === currentSlideIndex ? 'bg-white scale-150' : 'bg-white/30 hover:bg-white/50'}`;
+        dot.onclick = () => goToSlide(idx);
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    // 鍵盤、手勢或點擊切換上一張
+    function prevSlide() {
+      if (currentSlides.length <= 1) return;
+      currentSlideIndex = (currentSlideIndex - 1 + currentSlides.length) % currentSlides.length; // 循環播放
+      updateSlidePosition();
+    }
+
+    // 鍵盤、手勢或點擊切換下一張
+    function nextSlide() {
+      if (currentSlides.length <= 1) return;
+      currentSlideIndex = (currentSlideIndex + 1) % currentSlides.length; // 循環播放
+      updateSlidePosition();
+    }
+
+    // 點擊圓點跳轉
+    function goToSlide(index) {
+      currentSlideIndex = index;
+      updateSlidePosition();
+    }
+
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      if (!lightbox || lightbox.classList.contains('hidden')) return;
+
+      lightbox.classList.remove('opacity-100');
+      setTimeout(() => {
+        lightbox.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden'); // 解鎖滾動
+      }, 300);
+    }
+
+    // 💡 被修補者專案：垂直定位跳轉方法
+    function scrollDetailTo(sectionIndex) {
+      const detailView = document.getElementById('project-detail-view');
+      const sections = detailView.querySelectorAll('section');
+      if (sections[sectionIndex]) {
+        sections[sectionIndex].scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+
+    // =======================================================
+    // 💡 獨立專案多圖詳情開啟邏輯 (Project Detail Router)
+    // =======================================================
+    function openProjectDetail(projectId) {
+      const detailView = document.getElementById('project-detail-view');
+      const contentArea = document.getElementById('detail-content-area');
+
+      // 開啟前，將滾動條重置回最頂端
+      detailView.scrollTop = 0;
+
+      if (projectId === 'sand-table') {
+        // ==========================================
+        // 💡 載入「沙的餐桌計畫」
+        // ==========================================
+        contentArea.innerHTML = `
+          <div class="max-w-7xl mx-auto px-6 md:px-16 py-24 flex flex-col gap-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+              
+              <!-- 左側欄：專案資訊與設計規範 -->
+              <div class="lg:col-span-5 space-y-12 lg:sticky lg:top-24 h-fit">
+                <div class="space-y-4">
+                  <div class="inline-block px-3 py-1 text-[10px] tracking-widest text-amber-200 border border-amber-200/30 rounded-full font-light">
+                    2025 第 34 屆時報金犢獎 ─ 優勝
+                  </div>
+                  <h3 class="text-4xl md:text-5xl font-light font-serif-custom tracking-wider text-white">沙的餐桌計畫</h3>
+                  <p class="text-sm text-neutral-400 tracking-wider font-light">大漠之家公益廣告設計</p>
+                </div>
+
+                <div class="space-y-6 text-neutral-300 text-sm md:text-base font-light leading-relaxed">
+                  <p>
+                    這是透過擬真的插畫風格構成一場虛構的沙地飲食提案，將沙轉化為食材意象，探索荒原再生的可能。
+                  </p>
+                  <p>
+                    每一道沙的料理皆對應著沙與植物間的生命循環。我們不改變沙的原貌，而是透過視覺重新定義它的角色，讓沙從被遺忘的奇景，躍升為餐桌上的主角。
+                  </p>
+                </div>
+
+                <!-- 軟體工具與字體規格 -->
+                <div class="grid grid-cols-2 gap-6 pt-6 border-t border-neutral-800">
+                  <div>
+                    <h5 class="text-[10px] tracking-widest uppercase text-neutral-500 mb-2 font-semibold">軟體工具</h5>
+                    <p class="text-sm font-light text-neutral-300">Procreate<br>Photoshop</p>
+                  </div>
+                  <div>
+                    <h5 class="text-[10px] tracking-widest uppercase text-neutral-500 mb-2 font-semibold">字體規格</h5>
+                    <p class="text-sm font-light text-neutral-300">辰宇落雁體<br>Ink Free</p>
+                  </div>
+                </div>
+
+                <!-- 色彩計劃 -->
+                <div class="pt-6 border-t border-neutral-800 space-y-3">
+                  <h5 class="text-[10px] tracking-widest uppercase text-neutral-500 font-semibold">色彩計劃</h5>
+                  <div class="flex items-center gap-3">
+                    <div onclick="copyHex('#f0e9df')" class="w-8 h-8 rounded-full border border-white/15 cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95 relative group" style="background-color: #f0e9df">
+                      <span class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-neutral-900 text-[10px] text-white py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-30">#f0e9df (複製)</span>
+                    </div>
+                    <div onclick="copyHex('#e2bc82')" class="w-8 h-8 rounded-full border border-white/15 cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95 relative group" style="background-color: #e2bc82">
+                      <span class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-neutral-900 text-[10px] text-white py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-30">#e2bc82</span>
+                    </div>
+                    <div onclick="copyHex('#eeb152')" class="w-8 h-8 rounded-full border border-white/15 cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95 relative group" style="background-color: #eeb152">
+                      <span class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-neutral-900 text-[10px] text-white py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-30">#eeb152</span>
+                    </div>
+                    <div onclick="copyHex('#689034')" class="w-8 h-8 rounded-full border border-white/15 cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95 relative group" style="background-color: #689034">
+                      <span class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-neutral-900 text-[10px] text-white py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-30">#689034</span>
+                    </div>
+                    <div onclick="copyHex('#a37031')" class="w-8 h-8 rounded-full border border-white/15 cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95 relative group" style="background-color: #a37031">
+                      <span class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-neutral-900 text-[10px] text-white py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-30">#a37031</span>
+                    </div>
+                    <div onclick="copyHex('#573419')" class="w-8 h-8 rounded-full border border-white/15 cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95 relative group" style="background-color: #573419">
+                      <span class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-neutral-900 text-[10px] text-white py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-30">#573419</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 右側欄：多圖展示 -->
+              <div class="lg:col-span-7 space-y-12">
+                <div class="rounded-xl overflow-hidden border border-neutral-800 bg-neutral-950 group cursor-zoom-in" onclick="openLightboxSingle('./image/board.jpg', '大漠之家公益廣告看板', '實景看板 Mockup。')">
+                  <img src="./image/board.jpg" class="w-full object-cover transition-transform duration-1000 group-hover:scale-[1.02]" alt="宣傳看板">
+                  <p class="text-xs text-neutral-500 p-4 border-t border-neutral-900">大漠之家公益廣告看板 / 實景展示 Mockup</p>
+                </div>
+                <div class="rounded-xl overflow-hidden border border-neutral-800 bg-neutral-950 group cursor-zoom-in" onclick="openLightboxSingle('./image/沙第一張.jpg', '每一粒沙，都是生命的種子', '概念插畫一。')">
+                  <img src="./image/沙第一張.jpg" class="w-full object-cover transition-transform duration-1000 group-hover:scale-[1.02]" alt="生命之沙">
+                  <p class="text-xs text-neutral-500 p-4 border-t border-neutral-900">《每一粒沙，都是生命的種子》</p>
+                </div>
+                <div class="rounded-xl overflow-hidden border border-neutral-800 bg-neutral-950 group cursor-zoom-in" onclick="openLightboxSingle('./image/沙第二張.jpg', '每一粒沙，都是綠意的起點', '概念插畫二。')">
+                  <img src="./image/沙second.jpg" onerror="this.src='./image/沙第二張.jpg'" class="w-full object-cover transition-transform duration-1000 group-hover:scale-[1.02]" alt="綠意之沙">
+                  <p class="text-xs text-neutral-500 p-4 border-t border-neutral-900">《每一粒沙，都是綠意的起點》</p>
+                </div>
+                <div class="rounded-xl overflow-hidden border border-neutral-800 bg-neutral-950 group cursor-zoom-in" onclick="openLightboxSingle('./image/沙mockup.jpg', '餐飲食玩應用設計', '菜單與周邊實體紙杯展示。')">
+                  <img src="./image/沙mockup.jpg" class="w-full object-cover transition-transform duration-1000 group-hover:scale-[1.02]" alt="實體應用">
+                  <p class="text-xs text-neutral-500 p-4 border-t border-neutral-900">餐桌計畫 Mockup應用</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `;
+      } 
+      else if (projectId === 'pop-sync') {
+        // ==========================================
+        // 💡 載入「POP-SYNC」
+        // ==========================================
+        contentArea.innerHTML = `
+          <div class="max-w-7xl mx-auto px-6 md:px-16 py-24 flex flex-col gap-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+              
+              <!-- 左側欄：品牌概念說明 -->
+              <div class="lg:col-span-5 space-y-12 lg:sticky lg:top-24 h-fit">
+                <div class="space-y-4">
+                  <div class="inline-block px-3 py-1 text-[10px] tracking-widest text-sky-400 border border-sky-400/30 rounded-full font-light">
+                    BOYNEXTDOOR
+                  </div>
+                  <h3 class="text-4xl md:text-5xl font-light font-serif-custom tracking-wider text-white">POP-SYNC</h3>
+                  <p class="text-sm text-neutral-400 tracking-wider font-light">CONCEPT REBRANDING: BOYNEXTDOOR</p>
+                </div>
+
+                <div class="space-y-6 text-neutral-300 text-sm md:text-base font-light leading-relaxed">
+                  <p>
+                    以韓國男團 BOYNEXTDOOR 為對象的視覺實驗。將寫實影像解構，轉譯為具備高飽和度、硬邊筆觸的波普向量插畫。 透過實像重構與幾何剪影的虛實對位，展現出視覺開發中不同的呈現層次。利用負空間與色彩的相互導引，賦予畫面更多面向的敘事與想像空間。
+                  </p>
+                </div>
+
+                <!-- 軟體工具與字體規格 -->
+                <div class="grid grid-cols-2 gap-6 pt-6 border-t border-neutral-800">
+                  <div>
+                    <h5 class="text-[10px] tracking-widest uppercase text-neutral-500 mb-2 font-semibold">軟體工具</h5>
+                    <p class="text-sm font-light text-neutral-300">Illustrator<br>Photoshop</p>
+                  </div>
+                  <div>
+                    <h5 class="text-[10px] tracking-widest uppercase text-neutral-500 mb-2 font-semibold">字體規格</h5>
+                    <p class="text-sm font-light text-neutral-300">Berlin Sans FB Demi Bold<br>Magneto Bold</p>
+                  </div>
+                </div>
+
+                <!-- 色彩計劃 -->
+                <div class="pt-6 border-t border-neutral-800 space-y-3">
+                  <h5 class="text-[10px] tracking-widest uppercase text-neutral-500 font-semibold">色彩計劃</h5>
+                  <div class="flex items-center gap-3">
+                    <div onclick="copyHex('#028a6e')" class="w-8 h-8 rounded-full border border-white/15 cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95 relative group" style="background-color: #028a6e">
+                      <span class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-neutral-900 text-[10px] text-white py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-30">#028a6e (複製)</span>
+                    </div>
+                    <div onclick="copyHex('#c55a3b')" class="w-8 h-8 rounded-full border border-white/15 cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95 relative group" style="background-color: #c55a3b">
+                      <span class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-neutral-900 text-[10px] text-white py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-30">#c55a3b</span>
+                    </div>
+                    <div onclick="copyHex('#202b62')" class="w-8 h-8 rounded-full border border-white/15 cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95 relative group" style="background-color: #202b62">
+                      <span class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-neutral-900 text-[10px] text-white py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-30">#202b62</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 右側欄：高檔時尚人像長條海報 ＋ 獨立周邊 Mockups -->
+              <div class="lg:col-span-7 space-y-16">
+                
+                <!-- 1. 三聯式人像修長海報 -->
+                <div class="space-y-4">
+                  <div class="flex justify-between items-end border-b border-neutral-900 pb-2">
+                    <h4 class="text-xs uppercase tracking-[0.25em] text-neutral-500 font-semibold">— 人像海報系列 / Concept Posters</h4>
+                    <span class="text-[9px] text-neutral-600 font-mono">Aspect Ratio 2:3</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-3 md:gap-5">
+                    <div class="flex flex-col space-y-3 group cursor-pointer" onclick="openLightboxSingle('./image/sungho.jpg', 'POP-SYNC Concept Poster - SUNGHO')">
+                      <div class="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 shadow-lg transition-all duration-700 hover:border-neutral-600">
+                        <img src="./image/sungho.jpg" onerror="this.src='./image/pop3.jpg'" class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105" alt="SUNGHO">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      </div>
+                      <div class="flex justify-between items-center px-1 font-mono text-[9px] tracking-wider text-neutral-500 transition-colors group-hover:text-neutral-300">
+                        <span>SUNGHO</span>
+                        <span>01</span>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-col space-y-3 group cursor-pointer" onclick="openLightboxSingle('./image/leehan.jpg', 'POP-SYNC Concept Poster - LEEHAN')">
+                      <div class="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 shadow-lg transition-all duration-700 hover:border-neutral-600">
+                        <img src="./image/leehan.jpg" onerror="this.src='./image/pop2.jpg'" class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105" alt="LEEHAN">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      </div>
+                      <div class="flex justify-between items-center px-1 font-mono text-[9px] tracking-wider text-neutral-500 transition-colors group-hover:text-neutral-300">
+                        <span>LEEHAN</span>
+                        <span>02</span>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-col space-y-3 group cursor-pointer" onclick="openLightboxSingle('./image/mjh.jpg', 'POP-SYNC Concept Poster - JAEHYUN')">
+                      <div class="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 shadow-lg transition-all duration-700 hover:border-neutral-600">
+                        <img src="./image/mjh.jpg" onerror="this.src='./image/pop.jpg'" class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105" alt="JAEHYUN">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      </div>
+                      <div class="flex justify-between items-center px-1 font-mono text-[9px] tracking-wider text-neutral-500 transition-colors group-hover:text-neutral-300">
+                        <span>JAEHYUN</span>
+                        <span>03</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. 周邊 Mockups 展示卡片牆 -->
+                <div class="space-y-4">
+                  <div class="border-b border-neutral-900 pb-2">
+                    <h4 class="text-xs uppercase tracking-[0.25em] text-neutral-500 font-semibold">— 實體周邊應用 / Merchandising Mockups</h4>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <div class="group rounded-2xl overflow-hidden border border-neutral-800 bg-neutral-950 cursor-pointer" onclick="openPopSyncMerchGallery(0)">
+                      <div class="aspect-[16/10] overflow-hidden bg-neutral-900">
+                        <img src="./image/pop_mockup.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="周邊一">
+                      </div>
+                      <div class="p-5 border-t border-neutral-900 bg-[#121212] flex justify-between items-center">
+                        <div>
+                          <h5 class="text-sm font-semibold text-white">實體唱片與包裝</h5>
+                          <p class="text-xs text-neutral-500 mt-1">膠盒裝幀應用展示。</p>
+                        </div>
+                        <span class="text-xs text-neutral-600 font-mono">4 Photos Slide</span>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        `;
+      } 
+      else if (projectId === 'repaired-dolls') {
+        // ===================================================
+        // 💡 全新《被修補者》：橫式滑鼠 Hover 翻書 + 一頁式垂直滿版滾動 + 側邊進度導航軌
+        // ===================================================
+        contentArea.innerHTML = `
+          <!-- 💡 側邊垂直定位導航指示器 (優雅細線 + 滑動點亮) -->
+          <div id="repaired-sidebar-nav" class="fixed right-6 md:right-12 top-1/2 -translate-y-1/2 z-[60] flex flex-col items-center gap-6">
+            <!-- 背景進度軌道線 (微弱半透明) -->
+            <div class="w-[1px] h-40 bg-white/10 absolute top-0 bottom-0 left-1/2 -translate-x-1/2 z-0">
+              <!-- 💡 動態前景色填充棒 (隨著滾動高度變化長度) -->
+              <div id="repaired-fill-bar" class="w-full bg-emerald-400 h-0 transition-all duration-300"></div>
+            </div>
+            
+            <!-- 圓點導航 -->
+            <button onclick="scrollDetailTo(0)" class="repaired-indicator-dot w-2 h-2 rounded-full bg-emerald-400 scale-125 transition-all duration-300 relative group z-10" data-index="0">
+              <span class="absolute right-6 top-1/2 -translate-y-1/2 bg-neutral-900/90 border border-neutral-800 text-[9px] tracking-[0.25em] text-white/80 py-1.5 px-3 rounded-md opacity-0 group-hover:opacity-100 transition whitespace-nowrap pointer-events-none font-mono">INTRO</span>
+            </button>
+            <button onclick="scrollDetailTo(1)" class="repaired-indicator-dot w-2 h-2 rounded-full bg-white/20 transition-all duration-300 relative group z-10" data-index="1">
+              <span class="absolute right-6 top-1/2 -translate-y-1/2 bg-neutral-900/90 border border-neutral-800 text-[9px] tracking-[0.25em] text-white/80 py-1.5 px-3 rounded-md opacity-0 group-hover:opacity-100 transition whitespace-nowrap pointer-events-none font-mono">SAGE</span>
+            </button>
+            <button onclick="scrollDetailTo(2)" class="repaired-indicator-dot w-2 h-2 rounded-full bg-white/20 transition-all duration-300 relative group z-10" data-index="2">
+              <span class="absolute right-6 top-1/2 -translate-y-1/2 bg-neutral-900/90 border border-neutral-800 text-[9px] tracking-[0.25em] text-white/80 py-1.5 px-3 rounded-md opacity-0 group-hover:opacity-100 transition whitespace-nowrap pointer-events-none font-mono">TOFFEE</span>
+            </button>
+            <button onclick="scrollDetailTo(3)" class="repaired-indicator-dot w-2 h-2 rounded-full bg-white/20 transition-all duration-300 relative group z-10" data-index="3">
+              <span class="absolute right-6 top-1/2 -translate-y-1/2 bg-neutral-900/90 border border-neutral-800 text-[9px] tracking-[0.25em] text-white/80 py-1.5 px-3 rounded-md opacity-0 group-hover:opacity-100 transition whitespace-nowrap pointer-events-none font-mono">PUZZ</span>
+            </button>
+            <button onclick="scrollDetailTo(4)" class="repaired-indicator-dot w-2 h-2 rounded-full bg-white/20 transition-all duration-300 relative group z-10" data-index="4">
+              <span class="absolute right-6 top-1/2 -translate-y-1/2 bg-neutral-900/90 border border-neutral-800 text-[9px] tracking-[0.25em] text-white/80 py-1.5 px-3 rounded-md opacity-0 group-hover:opacity-100 transition whitespace-nowrap pointer-events-none font-mono">MERCH</span>
+            </button>
+          </div>
+
+          <!-- 💡 區塊 1: 專案開篇 ─ 橫式 3D 翻書特效 (滑鼠 Hover 自動 3D 翻面，純圖展示) -->
+          <section class="snap-start min-h-screen w-full flex flex-col items-center justify-center relative px-6 md:px-16 py-12">
+            <div class="max-w-7xl w-full flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
+              
+              <!-- 左邊：專案基本論述 (不含翻頁說明，保持乾淨) -->
+              <div class="w-full lg:w-[40%] space-y-6 text-left">
+                <div class="space-y-3">
+                  <div class="inline-block px-3 py-1 text-[10px] tracking-widest text-emerald-400 border border-emerald-400/30 rounded-full font-light">
+                    CHARACTER DESIGN & BRANDING
+                  </div>
+                  <h3 class="text-4xl md:text-5xl font-light font-serif-custom tracking-wider text-white">被修補者</h3>
+                  <p class="text-sm text-neutral-400 tracking-wider font-light">The Repaired Ones</p>
+                </div>
+                <div class="space-y-4 text-neutral-300 text-sm font-light leading-relaxed">
+                  <p class="italic text-emerald-300 font-serif-custom">「我們無法選擇如何被損壞，但可以決定如何被修補。」</p>
+                  <p>
+                    在塵封已久的閣樓角落，時間早已遺忘了這群壞掉的玩偶。它們曾擁有柔軟的長耳、明亮的雙眼與完整的靈魂，直到被世界丟棄的那一天。黑暗中，它們拾起生鏽的針，牽起斷裂的線。雖然手法笨拙、材質不對稱，但每一針都是對寂寞的抵抗。
+                  </p>
+                </div>
+                <!-- 規格 & 專屬三色 -->
+                <div class="pt-6 border-t border-neutral-800 grid grid-cols-2 gap-4 text-xs font-light text-neutral-400">
+                  <div>
+                    <span class="text-[9px] text-neutral-500 font-mono tracking-widest block uppercase mb-1">軟體工具</span>
+                    <p class="text-neutral-200">Procreate<br>Photoshop</p>
+                  </div>
+                  <div>
+                    <span class="text-[9px] text-neutral-500 font-mono tracking-widest block uppercase mb-1">修補配色</span>
+                    <div class="flex items-center gap-2 mt-1">
+                      <span onclick="copyHex('#7ec0a4')" class="w-4 h-4 rounded-full bg-[#7ec0a4] cursor-pointer hover:scale-110 transition" title="Sage 綠"></span>
+                      <span onclick="copyHex('#f4ab6a')" class="w-4 h-4 rounded-full bg-[#f4ab6a] cursor-pointer hover:scale-110 transition" title="Toffee 橘"></span>
+                      <span onclick="copyHex('#839bbc')" class="w-4 h-4 rounded-full bg-[#839bbc] cursor-pointer hover:scale-110 transition" title="Puzz 藍"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 右邊：橫式滑鼠 Hover 3D 翻書特效 (純圖切換) -->
+              <div class="w-full lg:w-[55%] flex items-center justify-center">
+                <div class="book-wrap cursor-pointer">
+                  <div class="book-card">
+                    <!-- 書本封面 (第一張大圖：閣樓微光主視覺) -->
+                    <div class="book-face bg-neutral-950">
+                      <img src="./image/螢幕擷取畫面 2026-06-03 220819.jpg" onerror="this.src='./image/ip.jpg'" class="w-full h-full object-cover" alt="閣樓主視覺">
+                    </div>
+                    <!-- 書本背面 (第二張大圖：實體周邊鋪設照) -->
+                    <div class="book-face book-face-back bg-neutral-950">
+                      <img src="./image/修補主視2.jpg" onerror="this.src='./image/ip.jpg'" class="w-full h-full object-cover" alt="周邊原圖">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- 引導下滑動態指標 -->
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center opacity-60">
+              <span class="text-[8px] tracking-[0.3em] uppercase mb-1">SCROLL FOR CHARACTERS</span>
+              <div class="w-[1px] h-6 bg-emerald-400/50 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1/2 bg-emerald-400 animate-bounce"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 💡 區塊 2: No.01 Sage | 塞吉 (一頁式滿版區塊) -->
+          <section class="snap-start min-h-screen w-full flex items-center justify-center relative bg-[#060807] px-6 md:px-16">
+            <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+              
+              <!-- 左半：極緻滿版插畫卡片 -->
+              <div class="lg:col-span-6 relative aspect-square w-full max-w-lg mx-auto rounded-3xl overflow-hidden border border-emerald-900/20 shadow-[0_25px_60px_rgba(0,0,0,0.85)] group cursor-zoom-in" onclick="openLightboxSingle('./image/修補_狗三視.jpg', 'No.01 Sage | 塞吉 ─ 角色三視圖', '綠色短絨毛與斷裂的右耳')">
+                <img src="./image/修補_狗.jpg" onerror="this.src='./image/ip.jpg'" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Sage 塞吉 插畫">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80"></div>
+                <div class="absolute bottom-6 left-6 font-mono text-[10px] tracking-[0.25em] text-emerald-300">SAGE CONCEPT ART 01</div>
+              </div>
+
+              <!-- 右半：角色設定檔案 (特化規格表格，手作裝幀質感) -->
+              <div class="lg:col-span-6 space-y-8">
+                <div class="space-y-2">
+                  <span class="text-xs font-serif-custom italic text-emerald-400 tracking-[0.25em]">No.01 Character File</span>
+                  <h4 class="text-4xl md:text-5xl font-light tracking-wide text-white">Sage | 塞吉</h4>
+                </div>
+                
+                <!-- 規格表格 -->
+                <div class="border-t border-b border-neutral-800 divide-y divide-neutral-900 text-xs md:text-sm font-light">
+                  <div class="py-4 grid grid-cols-12 gap-4">
+                    <span class="col-span-4 text-neutral-500 font-mono tracking-widest uppercase">性格</span>
+                    <span class="col-span-8 text-neutral-200">沉穩、有耐心</span>
+                  </div>
+                  <div class="py-4 grid grid-cols-12 gap-4">
+                    <span class="col-span-4 text-neutral-500 font-mono tracking-widest uppercase">材質成分</span>
+                    <span class="col-span-8 text-neutral-200">綠色短絨毛 / 粗織亞麻布</span>
+                  </div>
+                  <div class="py-4 grid grid-cols-12 gap-4">
+                    <span class="col-span-4 text-neutral-500 font-mono tracking-widest uppercase">修補紀錄</span>
+                    <ul class="col-span-8 space-y-1.5 text-neutral-300 list-disc list-inside">
+                      <li>右耳斷裂：使用簡單縫線固定邊緣</li>
+                      <li>腹部傷痕：由亞麻布補丁覆蓋</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- 💡 區塊 3: No.02 Toffee | 托吉 (一頁式滿版區塊 ─ 左右對調展現動態不對稱美學) -->
+          <section class="snap-start min-h-screen w-full flex items-center justify-center relative bg-[#0b0806] px-6 md:px-16">
+            <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+              
+              <!-- 左半：角色設定檔案 -->
+              <div class="lg:col-span-6 space-y-8 lg:order-1 order-2">
+                <div class="space-y-2">
+                  <span class="text-xs font-serif-custom italic text-amber-500 tracking-[0.25em]">No.02 Character File</span>
+                  <h4 class="text-4xl md:text-5xl font-light tracking-wide text-white">Toffee | 托吉</h4>
+                </div>
+                
+                <div class="border-t border-b border-neutral-800 divide-y divide-neutral-900 text-xs md:text-sm font-light">
+                  <div class="py-4 grid grid-cols-12 gap-4">
+                    <span class="col-span-4 text-neutral-500 font-mono tracking-widest uppercase">性格</span>
+                    <span class="col-span-8 text-neutral-200">害羞、充滿好奇心</span>
+                  </div>
+                  <div class="py-4 grid grid-cols-12 gap-4">
+                    <span class="col-span-4 text-neutral-500 font-mono tracking-widest uppercase">材質成分</span>
+                    <span class="col-span-8 text-neutral-200">橘色燈芯絨 / 丹寧布</span>
+                  </div>
+                  <div class="py-4 grid grid-cols-12 gap-4">
+                    <span class="col-span-4 text-neutral-500 font-mono tracking-widest uppercase">修補紀錄</span>
+                    <ul class="col-span-8 space-y-1.5 text-neutral-300 list-disc list-inside">
+                      <li>左眼遺失：使用深咖啡色鈕扣替代縫合</li>
+                      <li>身體防漏：使用深藍色丹寧拼布加固</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 右半：滿版插畫卡片 -->
+              <div class="lg:col-span-6 relative aspect-square w-full max-w-lg mx-auto rounded-3xl overflow-hidden border border-amber-900/20 shadow-[0_25px_60px_rgba(0,0,0,0.85)] group cursor-zoom-in lg:order-2 order-1" onclick="openLightboxSingle('./image/修補_貓三視.jpg', 'No.02 Toffee | 托吉 ─ 角色三視圖', '燈心絨材質與鈕扣設計')">
+                <img src="./image/修補_貓.jpg" onerror="this.src='./image/ip.jpg'" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Toffee 托吉">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80"></div>
+                <div class="absolute bottom-6 left-6 font-mono text-[10px] tracking-[0.25em] text-amber-400">TOFFEE DESIGN FILE 02</div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- 💡 區塊 4: No.03 Puzz | 帕茲 (一頁式滿版區塊) -->
+          <section class="snap-start min-h-screen w-full flex items-center justify-center relative bg-[#07090b] px-6 md:px-16">
+            <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+              
+              <!-- 左半：滿版插畫卡片 -->
+              <div class="lg:col-span-6 relative aspect-square w-full max-w-lg mx-auto rounded-3xl overflow-hidden border border-sky-900/20 shadow-[0_25px_60px_rgba(0,0,0,0.85)] group cursor-zoom-in" onclick="openLightboxSingle('./image/修補_兔三視.jpg', 'No.03 Puzz | 帕茲 ─ 角色三視圖', '丹寧布材質與特殊造型長耳')">
+                <img src="./image/兔兔主.png" onerror="this.src='./image/ip.jpg'" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Puzz 帕茲">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80"></div>
+                <div class="absolute bottom-6 left-6 font-mono text-[10px] tracking-[0.25em] text-sky-400">PUZZ MODEL SPEC 03</div>
+              </div>
+
+              <!-- 右半：角色設定檔案 -->
+              <div class="lg:col-span-6 space-y-8">
+                <div class="space-y-2">
+                  <span class="text-xs font-serif-custom italic text-sky-400 tracking-[0.25em]">No.03 Character File</span>
+                  <h4 class="text-4xl md:text-5xl font-light tracking-wide text-white">Puzz | 帕茲</h4>
+                </div>
+                
+                <div class="border-t border-b border-neutral-800 divide-y divide-neutral-900 text-xs md:text-sm font-light">
+                  <div class="py-4 grid grid-cols-12 gap-4">
+                    <span class="col-span-4 text-neutral-500 font-mono tracking-widest uppercase">性格 / 造型</span>
+                    <span class="col-span-8 text-neutral-200">好奇、觀察敏銳 / !? 造型長耳</span>
+                  </div>
+                  <div class="py-4 grid grid-cols-12 gap-4">
+                    <span class="col-span-4 text-neutral-500 font-mono tracking-widest uppercase">材質成分</span>
+                    <span class="col-span-8 text-neutral-200">藍色燈芯絨 / 丹寧布</span>
+                  </div>
+                  <div class="py-4 grid grid-cols-12 gap-4">
+                    <span class="col-span-4 text-neutral-500 font-mono tracking-widest uppercase">修補紀錄</span>
+                    <ul class="col-span-8 space-y-1.5 text-neutral-300 list-disc list-inside">
+                      <li>耳朵形狀：!? 造型長耳，展現探索世界的渴望</li>
+                      <li>腹部修復：使用深色丹寧布進行縫補</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <section class="snap-start min-h-screen w-full flex items-center justify-center relative bg-[#0a0a0a] px-6 md:px-16">
+        <div class="max-w-4xl w-full flex flex-col items-center justify-center space-y-8">
+          <div class="text-center space-y-3">
+            <span class="text-xs tracking-[0.3em] text-neutral-500 uppercase">— MERCHANDISE —</span>
+            <h4 class="text-3xl md:text-4xl font-light tracking-wider text-white">實體周邊</h4>
+          </div>
+          
+          <!-- 周邊單張大圖卡片 (移除了原本的多圖提示) -->
+          <div class="group rounded-2xl overflow-hidden border border-neutral-800 bg-[#121212] cursor-pointer max-w-3xl w-full shadow-2xl transition-all duration-500 hover:border-neutral-600" onclick="openLightboxSingle('./image/修補MOCKUP.jpg', '實體周邊', '海報與角色貼紙設計')">
+            <div class="aspect-[16/10] overflow-hidden bg-neutral-900">
+              <img src="./image/修補MOCKUP.jpg" onerror="this.src='./image/ip.jpg'" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="被修補者實體周邊應用">
+            </div>
+            <div class="p-6 bg-[#111] border-t border-neutral-900">
+              <h5 class="text-sm font-semibold text-white">海報與周邊設計</h5>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+      }
+      else if (projectId === 'deconstruct-time') {
+        // ==========================================
+        // 💡 載入「解構時空」
+        // ==========================================
+        contentArea.innerHTML = `
+          <div class="max-w-7xl mx-auto px-6 md:px-16 py-24 flex flex-col gap-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+              
+              <!-- 左側欄：專案資訊與設計規範 -->
+              <div class="lg:col-span-5 space-y-12 lg:sticky lg:top-24 h-fit">
+                <div class="space-y-4">
+                  <div class="inline-block px-3 py-1 text-[10px] tracking-widest text-yellow-500 border border-yellow-500/30 rounded-full font-light">
+                    GEOMETRIC DESIGN
+                  </div>
+                  <h3 class="text-4xl md:text-5xl font-light font-serif-custom tracking-wider text-white">解構時空</h3>
+                  
+                </div>
+
+                <div class="space-y-6 text-neutral-300 text-sm md:text-base font-light leading-relaxed">
+                  <p>
+                    以懷錶為核心，透過點、線、面的幾何型態呈現時間感，並運用齒輪、放射狀線條與棋盤格色塊，在黑白對比中，將具象零件重新拆解編排，尋找繁雜元素與留白間的平衡。
+                  </p>
+                </div>
+
+                <!-- 軟體工具 -->
+                <div class="pt-6 border-t border-neutral-800">
+                  <h5 class="text-[10px] tracking-widest uppercase text-neutral-500 mb-2 font-semibold">軟體工具</h5>
+                  <p class="text-sm font-light text-neutral-300">Illustrator<br>Photoshop</p>
+                </div>
+
+                <!-- 色彩計劃 -->
+                <div class="pt-6 border-t border-neutral-800 space-y-3">
+                  <h5 class="text-[10px] tracking-widest uppercase text-neutral-500 font-semibold">色彩計劃</h5>
+                  <div class="flex items-center gap-3">
+                    <div onclick="copyHex('#1a1a1a')" class="w-8 h-8 rounded-full border border-white/15 cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95 relative group" style="background-color: #1a1a1a">
+                      <span class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-neutral-900 text-[10px] text-white py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-30">#1a1a1a (複製)</span>
+                    </div>
+                    <div onclick="copyHex('#ffffff')" class="w-8 h-8 rounded-full border border-white/15 cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95 relative group" style="background-color: #ffffff">
+                      <span class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-neutral-900 text-[10px] text-white py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-30">#ffffff</span>
+                    </div>
+                    <div onclick="copyHex('#d4af37')" class="w-8 h-8 rounded-full border border-white/15 cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95 relative group" style="background-color: #d4af37">
+                      <span class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-neutral-900 text-[10px] text-white py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-30">#d4af37</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 右側欄：多圖展示 -->
+              <div class="lg:col-span-7 space-y-12">
+                
+                <!-- 圖片一：黑白插畫 -->
+                <div class="rounded-xl overflow-hidden border border-neutral-800 bg-neutral-950 group cursor-zoom-in" onclick="openLightboxSingle('./image/time.jpg', '黑白幾何插畫', '以懷錶為核心的幾何拆解。')">
+                  <img src="./image/time.jpg" onerror="this.src='./image/撲克.jpg'" class="w-full object-cover transition-transform duration-1000 group-hover:scale-[1.02]" alt="黑白幾何插畫">
+                  <p class="text-xs text-neutral-500 p-4 border-t border-neutral-900">《解構時空》核心視覺插畫</p>
+                </div>
+
+                <!-- 圖片二：撲克牌 Mockup -->
+                <div class="rounded-xl overflow-hidden border border-neutral-800 bg-neutral-950 group cursor-zoom-in" onclick="openLightboxSingle('./image/撲克.jpg', '撲克牌實體展示', '撲克牌包裝與牌面燙金 Mockup。')">
+                  <img src="./image/撲克.jpg" class="w-full object-cover transition-transform duration-1000 group-hover:scale-[1.02]" alt="撲克牌Mockup">
+                  <p class="text-xs text-neutral-500 p-4 border-t border-neutral-900">實體撲克牌 Mockup 展示</p>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        `;
+      }
+      else if (projectId === 'geometric-aberration') {
+        // ==========================================
+        // 💡 載入「幾何畸變」(方案一：標籤切換版)
+        // ==========================================
+        contentArea.innerHTML = `
+          <div class="max-w-7xl mx-auto px-6 md:px-16 py-24 flex flex-col gap-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+              
+              <div class="lg:col-span-5 space-y-12 lg:sticky lg:top-24 h-fit">
+                <div class="space-y-4">
+                  <div class="inline-block px-3 py-1 text-[10px] tracking-widest text-purple-400 border border-purple-400/30 rounded-full font-light">
+                    CHARACTER & GRAPHIC DESIGN
+                  </div>
+                  <h3 class="text-4xl md:text-5xl font-light font-serif-custom tracking-wider text-white">幾何畸變</h3>
+                  <p class="text-sm text-neutral-400 tracking-wider font-light">GEOMETRIC ABERRATION</p>
+                </div>
+
+                <div class="space-y-6 text-neutral-300 text-sm md:text-base font-light leading-relaxed">
+                  <p>
+                    本專案以正方形、圓形與三角形三種基礎幾何為起點，延伸出三款造型怪異的南瓜設計，並完整記錄了從線條勾勒、灰階光影到最終注入色彩的演變過程。
+                  </p>
+                  <p>
+                    靈感來自萬聖節雕刻南瓜的習俗，試著用平面的方式，打破南瓜圓潤的既定印象。透過將幾何碎塊與有機生物結合，重塑出變異的標本。
+                  </p>
+                </div>
+
+                <div class="pt-6 border-t border-neutral-800">
+                  <h5 class="text-[10px] tracking-widest uppercase text-neutral-500 mb-2 font-semibold">軟體工具</h5>
+                  <p class="text-sm font-light text-neutral-300">Procreate<br>Illustrator<br>Photoshop</p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 space-y-16">
+                
+                <div class="space-y-6">
+                  <div class="border-b border-neutral-900 pb-4 flex flex-col xl:flex-row justify-between items-start xl:items-end gap-6">
+                    
+                    <div class="flex items-center gap-4 relative z-10">
+                      <div class="flex gap-2">
+                        <button type="button" onclick="changeGeoShape('prev')" class="w-8 h-8 flex items-center justify-center border border-neutral-700 rounded-full text-neutral-400 hover:text-black hover:bg-white transition duration-300">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                        </button>
+                        <button type="button" onclick="changeGeoShape('next')" class="w-8 h-8 flex items-center justify-center border border-neutral-700 rounded-full text-neutral-400 hover:text-black hover:bg-white transition duration-300">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                        </button>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="text-[8px] text-neutral-500 tracking-[0.2em] uppercase mb-0.5">Specimen</span>
+                        <span id="geo-shape-label" class="text-xs font-mono tracking-widest text-emerald-400">NO.01 — SQUARE</span>
+                      </div>
+                    </div>
+
+                    <div class="flex gap-2 md:gap-3 relative z-10">
+                      <button type="button" onclick="changeGeoTab('line')" id="btn-geo-line" class="px-3 md:px-4 py-2 text-[9px] md:text-[10px] tracking-widest border border-neutral-700 rounded-full text-neutral-400 hover:text-white transition duration-300">LINE ART</button>
+                      <button type="button" onclick="changeGeoTab('gray')" id="btn-geo-gray" class="px-3 md:px-4 py-2 text-[9px] md:text-[10px] tracking-widest border border-neutral-700 rounded-full text-neutral-400 hover:text-white transition duration-300">GRAYSCALE</button>
+                      <button type="button" onclick="changeGeoTab('color')" id="btn-geo-color" class="px-3 md:px-4 py-2 text-[9px] md:text-[10px] tracking-widest border border-white rounded-full text-white bg-white/10 transition duration-300">COLOR</button>
+                    </div>
+
+                  </div>
+
+                  <div class="relative w-full aspect-[4/3] md:aspect-[16/10] overflow-hidden rounded-2xl border border-neutral-800 bg-[#0a0a0a] shadow-lg flex items-center justify-center bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-neutral-900/50 via-[#0a0a0a] to-[#0a0a0a]">
+                    <img id="geo-display-img" src="./image/方_彩色.png" class="w-auto h-full max-w-full object-contain p-8 transition-opacity duration-500" alt="幾何畸變展示圖">
+                  </div>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="border-b border-neutral-900 pb-2">
+                    <h4 class="text-xs uppercase tracking-[0.25em] text-neutral-500 font-semibold">— 實體包裝展示 / Box Mockup</h4>
+                  </div>
+                  <div class="rounded-xl overflow-hidden border border-neutral-800 bg-neutral-950 group cursor-zoom-in" onclick="openLightboxSingle('./image/pumpkin.jpg', '幾何畸變實體包裝盒', '萬聖節限定版造型南瓜貼紙與外盒包裝展示。')">
+                    <img src="./image/pumpkin.jpg" class="w-full object-cover transition-transform duration-1000 group-hover:scale-[1.02]" alt="實體包裝">
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      else if (projectId === 'uninvited-guest') {
+        // ==========================================
+        // 💡 載入「不速之客」(3D 動畫 - 影片正常大小 + 角色視角切換)
+        // ==========================================
+        contentArea.innerHTML = `
+          <div class="max-w-7xl mx-auto px-6 md:px-16 py-24 flex flex-col gap-20">
+            
+            <div class="space-y-4">
+              <div class="inline-block px-3 py-1 text-[10px] tracking-widest text-orange-400 border border-orange-400/30 rounded-full font-light">
+                3D ANIMATION & MODELING
+              </div>
+              <h3 class="text-4xl md:text-5xl font-light font-serif-custom tracking-wider text-white mb-6">不速之客</h3>
+              
+              <div class="w-full aspect-video rounded-2xl md:rounded-3xl overflow-hidden border border-neutral-800 shadow-[0_20px_50px_rgba(0,0,0,0.8)] bg-neutral-900 relative z-10">
+                <iframe class="w-full h-full absolute top-0 left-0" src="https://www.youtube.com/embed/T33rSznHDHI?si=nb-1rqbUaX7kf2QQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 border-t border-neutral-900 pt-16">
+              
+              <div class="lg:col-span-5 space-y-6">
+                <h4 class="text-xs uppercase tracking-[0.25em] text-neutral-500 font-semibold">— 故事大綱 / Synopsis</h4>
+                <div class="space-y-4 text-neutral-300 text-sm md:text-base font-light leading-relaxed">
+                  <p>在寧靜的森林深處，一隻小狐狸正為了修繕與擴建自己的小木屋忙碌著。當他準備搬運最後一塊木板時，前方傳來微弱且陌生的機械聲。出於本能的好奇，小狐狸放下工作尋聲而去，發現了一個從未見過的奇異設備——攝影機。</p>
+                  <p>他帶著疑惑東張西望，試圖理解這個神秘物件。在好奇心的驅使下，小狐狸開始對著攝影機反覆戳弄與摸索，卻在無意間按下了停止錄影鍵。</p>
+                </div>
+                <div class="pt-6 border-t border-neutral-850">
+                  <h5 class="text-[10px] tracking-widest uppercase text-neutral-500 mb-2 font-semibold">軟體工具</h5>
+                  <p class="text-sm font-light text-neutral-300">Procreate<br>Illustrator<br>Photoshop</p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 space-y-6">
+                <h4 class="text-xs uppercase tracking-[0.25em] text-neutral-500 font-semibold">— 角色設定 / Character Rig</h4>
+                <div class="bg-[#121212] border border-neutral-800 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row gap-8 items-center hover:border-neutral-600 transition duration-500">
+                  
+                  <div class="w-full md:w-5/12 space-y-3 shrink-0">
+                    <div class="aspect-square bg-neutral-900 rounded-2xl overflow-hidden relative border border-neutral-800 group cursor-zoom-in" onclick="openLightboxSingle(document.getElementById('pino-view-img').src, '皮諾 Pino', '角色 3D 視圖')">
+                      <img id="pino-view-img" src="./image/皮諾_主視.png" onerror="this.src='./image/3d.png'" class="w-full h-full object-cover object-center transition-opacity duration-300" alt="Pino 皮諾">
+                      <span id="pino-view-badge" class="absolute bottom-3 left-3 text-[9px] bg-black/60 px-2 py-1 rounded-md text-orange-400 backdrop-blur-md transition-all uppercase z-10 border border-orange-400/30">FRONT VIEW</span>
+                    </div>
+                    
+                    <div class="flex gap-2 justify-center relative z-10">
+                      <button type="button" onclick="changePinoView('front')" id="btn-pino-front" class="flex-1 py-1.5 text-[10px] tracking-widest border border-orange-400/50 bg-orange-400/10 text-orange-400 rounded-lg transition duration-300">主視</button>
+                      <button type="button" onclick="changePinoView('side')" id="btn-pino-side" class="flex-1 py-1.5 text-[10px] tracking-widest border border-neutral-700 text-neutral-400 hover:text-white rounded-lg transition duration-300">側視</button>
+                      <button type="button" onclick="changePinoView('back')" id="btn-pino-back" class="flex-1 py-1.5 text-[10px] tracking-widest border border-neutral-700 text-neutral-400 hover:text-white rounded-lg transition duration-300">後視</button>
+                      <button type="button" onclick="changePinoView('wireframe')" id="btn-pino-wireframe" class="flex-1 py-1.5 text-[10px] tracking-widest border border-neutral-700 text-neutral-400 hover:text-white rounded-lg transition duration-300">格線</button>
+                    </div>
+                  </div>
+
+                  <div class="w-full md:w-7/12 space-y-4">
+                    <div>
+                      <h4 class="text-2xl font-light text-white mb-0.5">Pino | 皮諾</h4>
+                      <p class="text-[9px] text-orange-400 tracking-widest uppercase">Fox Character</p>
+                    </div>
+                    <div class="space-y-2.5 text-xs font-light text-neutral-300 border-t border-neutral-850 pt-4">
+                      <div><span class="text-neutral-500 inline-block w-12 font-mono">性格:</span> 森林裡的行動派，比起規劃更喜歡直接動手做</div>
+                      <div><span class="text-neutral-500 inline-block w-12 font-mono">愛好:</span> 收集各種形狀的木板、研究森林裡的怪聲</div>
+                      <div><span class="text-neutral-500 inline-block w-12 font-mono">目標:</span> 擁有一座森林裡最堅固、最豪華的兩層樓樹洞</div>
+                      <div><span class="text-neutral-500 inline-block w-12 font-mono">弱點:</span> 看到發光的東西會忍不住靠近</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-6 border-t border-neutral-900 pt-16">
+              <div class="flex justify-between items-end border-b border-neutral-900 pb-2">
+                <h4 class="text-xs uppercase tracking-[0.25em] text-neutral-500 font-semibold">— 光影對比 / Lighting Comparison</h4>
+                <span class="text-[9px] text-neutral-600 font-mono">Drag slider to compare</span>
+              </div>
+              
+              <div id="anim-light-slider" class="relative w-full aspect-video md:aspect-[16/10] overflow-hidden rounded-2xl border border-neutral-800 cursor-ew-resize select-none bg-neutral-950 shadow-lg group">
+                <img src="./image/3d主+分鏡一.png" onerror="this.src='./image/3d.png'" class="absolute top-0 left-0 w-full h-full object-cover pointer-events-none" alt="最終渲染">
+                <div id="anim-light-overlay" class="absolute top-0 left-0 h-full w-1/2 overflow-hidden border-r border-white/60 shadow-[2px_0_10px_rgba(0,0,0,0.5)]">
+                   <img id="anim-light-before-img" src="./image/3d白膜.png" onerror="this.src='./image/3d.png'" class="absolute top-0 left-0 h-full max-w-none object-cover pointer-events-none" alt="白模對比">
+                </div>
+                <div id="anim-light-handle" class="absolute inset-y-0 left-1/2 w-0.5 bg-white/80 pointer-events-none -ml-[1px]">
+                   <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-neutral-900 border border-white/40 rounded-full flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4" transform="rotate(90 12 12)"/></svg>
+                   </div>
+                </div>
+              </div>
+              <p class="text-[10px] text-neutral-500 text-center tracking-widest">← 左右拉動滑桿：左側白模 ｜ 右側最終光影渲染 →</p>
+            </div>
+
+            <div class="space-y-6 border-t border-neutral-900 pt-16">
+              <div class="border-b border-neutral-900 pb-2">
+                <h4 class="text-xs uppercase tracking-[0.25em] text-neutral-500 font-semibold">— 場景模型資產 / Production Assets</h4>
+              </div>
+              
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-[#121212]/50 border border-neutral-800 p-6 md:p-8 rounded-3xl items-center">
+                <div class="lg:col-span-7 relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-neutral-800 bg-[#0a0a0a] flex items-center justify-center">
+                  <img id="asset-inspector-img" src="./image/資產_樹屋.png" onerror="this.src='./image/資產_樹屋.png'" class="w-auto h-full max-w-full object-contain p-4 transition-opacity duration-300" alt="資產預覽">
+                </div>
+                
+                <div class="lg:col-span-5 space-y-3">
+                  <div class="mb-4">
+                    <span class="text-[8px] font-mono tracking-widest text-neutral-500 uppercase block mb-1">Production Database</span>
+                    <h5 class="text-sm font-semibold text-white">獨立場景物件資產庫</h5>
+                  </div>
+                  
+                  <button type="button" onclick="inspectAsset(0, '樹屋')" id="btn-asset-0" class="w-full text-left p-4 rounded-xl border border-white text-white bg-white/5 transition duration-300 flex justify-between items-center group relative z-10">
+                    <div>
+                      <span class="text-[10px] font-mono block text-orange-400 mb-0.5">ASSET 01</span>
+                      <span class="text-sm font-light tracking-wide">樹洞木屋</span>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-60 group-hover:translate-x-1 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                  </button>
+
+                  <button type="button" onclick="inspectAsset(1, '樹樁')" id="btn-asset-1" class="w-full text-left p-4 rounded-xl border border-neutral-800 text-neutral-400 hover:text-white hover:bg-white/5 transition duration-300 flex justify-between items-center group relative z-10">
+                    <div>
+                      <span class="text-[10px] font-mono block text-neutral-500 mb-0.5 group-hover:text-orange-400 transition">ASSET 02</span>
+                      <span class="text-sm font-light tracking-wide">樹樁</span>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-60 group-hover:translate-x-1 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                  </button>
+
+                  <button type="button" onclick="inspectAsset(2, '木板')" id="btn-asset-2" class="w-full text-left p-4 rounded-xl border border-neutral-800 text-neutral-400 hover:text-white hover:bg-white/5 transition duration-300 flex justify-between items-center group relative z-10">
+                    <div>
+                      <span class="text-[10px] font-mono block text-neutral-500 mb-0.5 group-hover:text-orange-400 transition">ASSET 03</span>
+                      <span class="text-sm font-light tracking-wide">修繕與擴建木板</span>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-60 group-hover:translate-x-1 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                  </button>
+
+                  <button type="button" onclick="inspectAsset(3, '碎石')" id="btn-asset-3" class="w-full text-left p-4 rounded-xl border border-neutral-800 text-neutral-400 hover:text-white hover:bg-white/5 transition duration-300 flex justify-between items-center group relative z-10">
+                    <div>
+                      <span class="text-[10px] font-mono block text-neutral-500 mb-0.5 group-hover:text-orange-400 transition">ASSET 04</span>
+                      <span class="text-sm font-light tracking-wide">石頭</span>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-60 group-hover:translate-x-1 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-6 border-t border-neutral-900 pt-16 relative">
+              <div class="flex justify-between items-center border-b border-neutral-900 pb-3">
+                <h4 class="text-xs uppercase tracking-[0.25em] text-neutral-500 font-semibold">— 動畫分鏡 / Storyboard Carousel</h4>
+                
+                <div class="flex gap-2 relative z-10">
+                  <button type="button" onclick="moveStoryboard('prev')" class="w-8 h-8 flex items-center justify-center border border-neutral-700 rounded-full text-neutral-400 hover:text-black hover:bg-white transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                  </button>
+                  <button type="button" onclick="moveStoryboard('next')" class="w-8 h-8 flex items-center justify-center border border-neutral-700 rounded-full text-neutral-400 hover:text-black hover:bg-white transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                  </button>
+                </div>
+              </div>
+              
+              <div class="w-full overflow-hidden rounded-2xl border border-neutral-800 bg-[#121212]/30 p-4">
+                <div id="storyboard-track" class="flex gap-4 transition-transform duration-500 ease-out" style="transform: translateX(0px);">
+                  
+                  <div class="w-[calc(100%-16px)] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-12px)] shrink-0 bg-neutral-950 border border-neutral-900 rounded-xl overflow-hidden group cursor-zoom-in" onclick="openLightboxSingle('./image/3d.png', '分鏡 01', '小狐狸皮諾忙碌於修補樹洞木屋。')">
+                    <div class="aspect-video overflow-hidden bg-neutral-900">
+                      <img src="./image/3d.png" onerror="this.src='./image/3d.png'" class="w-full h-full object-cover transition duration-500 group-hover:scale-102" alt="分鏡 1">
+                    </div>
+                    <div class="p-4 border-t border-neutral-900">
+                      <span class="font-mono text-[10px] text-neutral-500">FRAME 01</span>
+                      <p class="text-xs text-neutral-300 mt-1 truncate">皮諾正在搬運木板，修補自己的家園。</p>
+                    </div>
+                  </div>
+
+                  <div class="w-[calc(100%-16px)] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-12px)] shrink-0 bg-neutral-950 border border-neutral-900 rounded-xl overflow-hidden group cursor-zoom-in" onclick="openLightboxSingle('./image/3d分鏡二.png', '分鏡 02', '準備要移動別塊木板時，前方傳來微弱的機械聲。')">
+                    <div class="aspect-video overflow-hidden bg-neutral-900">
+                      <img src="./image/3d分鏡二.png" onerror="this.src='./image/3d分鏡二.png'" class="w-full h-full object-cover transition duration-500 group-hover:scale-102" alt="分鏡 2">
+                    </div>
+                    <div class="p-4 border-t border-neutral-900">
+                      <span class="font-mono text-[10px] text-neutral-500">FRAME 02</span>
+                      <p class="text-xs text-neutral-300 mt-1 truncate">他準備搬其他塊木板時，前方森林傳來奇怪的機械聲。</p>
+                    </div>
+                  </div>
+
+                  <div class="w-[calc(100%-16px)] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-12px)] shrink-0 bg-neutral-950 border border-neutral-900 rounded-xl overflow-hidden group cursor-zoom-in" onclick="openLightboxSingle('./image/3d分鏡三.png', '分鏡 03', '皮諾循著聲音在草地上發現了神秘物品(攝影機)。')">
+                    <div class="aspect-video overflow-hidden bg-neutral-900">
+                      <img src="./image/3d分鏡三.png" onerror="this.src='./image/3d分鏡三.png'" class="w-full h-full object-cover transition duration-500 group-hover:scale-102" alt="分鏡 3">
+                    </div>
+                    <div class="p-4 border-t border-neutral-900">
+                      <span class="font-mono text-[10px] text-neutral-500">FRAME 03</span>
+                      <p class="text-xs text-neutral-300 mt-1 truncate">循聲探索，發現了一台不曾見過的物品。</p>
+                    </div>
+                  </div>
+
+                  <div class="w-[calc(100%-16px)] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-12px)] shrink-0 bg-neutral-950 border border-neutral-900 rounded-xl overflow-hidden group cursor-zoom-in" onclick="openLightboxSingle('./image/3d分鏡四.png', '分鏡 04', '皮諾好奇地靠近攝影機探頭張望。')">
+                    <div class="aspect-video overflow-hidden bg-neutral-900">
+                      <img src="./image/3d分鏡四.png" onerror="this.src='./image/3d分鏡四.png'" class="w-full h-full object-cover transition duration-500 group-hover:scale-102" alt="分鏡 4">
+                    </div>
+                    <div class="p-4 border-t border-neutral-900">
+                      <span class="font-mono text-[10px] text-neutral-500">FRAME 04</span>
+                      <p class="text-xs text-neutral-300 mt-1 truncate">充滿疑惑地探頭東張西望、反覆端詳。</p>
+                    </div>
+                  </div>
+
+                  <div class="w-[calc(100%-16px)] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-12px)] shrink-0 bg-neutral-950 border border-neutral-900 rounded-xl overflow-hidden group cursor-zoom-in" onclick="openLightboxSingle('./image/3d分鏡五.png', '分鏡 05', '皮諾伸出手戳弄神秘機器的鏡頭。')">
+                    <div class="aspect-video overflow-hidden bg-neutral-900">
+                      <img src="./image/3d分鏡五.png" onerror="this.src='./image/3d分鏡五.png'" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" alt="分鏡 5">
+                    </div>
+                    <div class="p-4 border-t border-neutral-900">
+                      <span class="font-mono text-[10px] text-neutral-500">FRAME 05</span>
+                      <p class="text-xs text-neutral-300 mt-1 truncate">伸出手指反覆戳弄，試圖觸摸發光處。</p>
+                    </div>
+                  </div>
+
+                  <div class="w-[calc(100%-16px)] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-12px)] shrink-0 bg-neutral-950 border border-neutral-900 rounded-xl overflow-hidden group cursor-zoom-in" onclick="openLightboxSingle('./image/3d分鏡六.png', '分鏡 06', '皮諾意外按下了紅色的停止錄影鍵。')">
+                    <div class="aspect-video overflow-hidden bg-neutral-900">
+                      <img src="./image/3d分鏡六.png" onerror="this.src='./image/3d分鏡六.png'" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" alt="分鏡 6">
+                    </div>
+                    <div class="p-4 border-t border-neutral-900">
+                      <span class="font-mono text-[10px] text-neutral-500">FRAME 06</span>
+                      <p class="text-xs text-neutral-300 mt-1 truncate">意外觸動紅色按鈕，切斷了錄影畫面。</p>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+        `;
+
+        // 延時初始化光影滑桿與分鏡狀態
+        setTimeout(() => {
+          initAnimLightSlider();
+          resetStoryboardPosition();
+        }, 100);
+      }
+      else if (projectId === 'youbike-app') {
+        // ==========================================
+        // 💡 載入「YouBike App」(UI/UX 專案全互動升級版)
+        // ==========================================
+        contentArea.innerHTML = `
+          <div class="max-w-7xl mx-auto px-6 md:px-16 py-24 flex flex-col gap-24">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+              <div class="lg:col-span-5 space-y-8">
+                <div class="space-y-4">
+                  <div class="inline-block px-3 py-1 text-[10px] tracking-widest text-yellow-500 border border-yellow-500/30 rounded-full font-light">
+                    UI/UX DESIGN & RESEARCH
+                  </div>
+                  <h3 class="text-4xl md:text-5xl font-light font-serif-custom tracking-wider text-white">YouBike App</h3>
+                </div>
+                
+                <div class="space-y-6 text-neutral-300 text-sm font-light leading-relaxed">
+                  <div>
+                    <span class="text-[10px] tracking-widest uppercase text-neutral-500 font-semibold block mb-1">情境 - 早上趕課通勤</span>
+                    <p>林子晴早上要趕課，出門前只剩下 3 分鐘查看手機。她打開 App，發現住家附近有三個可借站點
+                    <br>  • 最近：車少且巷口人潮較多
+                    <br>  • 中間：車量中等
+                    <br>  • 最遠：車多，但步行距離較遠
+                    <br> 在趕時間的情況下，她需要快速判斷哪一個站點最可靠，避免白跑一趟。</p>
+                  </div>
+                  <div class="bg-yellow-500/10 border border-yellow-500/20 p-4 rounded-xl">
+                    <span class="text-[10px] tracking-widest uppercase text-yellow-500/80 font-semibold block mb-1">設計目標 / Design Goal</span>
+                    <p class="text-yellow-400 font-medium">在最短時間內，做出要去哪個站點借車的決定。</p>
+                  </div>
+                </div>
+
+                <div class="pt-6 border-t border-neutral-800">
+                  <h5 class="text-[10px] tracking-widest uppercase text-neutral-500 mb-2 font-semibold">軟體工具</h5>
+                  <p class="text-sm font-light text-neutral-300">Figma ｜ Photoshop</p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 space-y-4 h-full flex flex-col">
+                <div class="flex justify-between items-end border-b border-neutral-900 pb-2">
+                  <h4 class="text-xs uppercase tracking-[0.25em] text-neutral-500 font-semibold">— 互動原型 - Figma連結</h4>
+                  <a href="https://www.figma.com/design/YR3GlMBilaXwTH3eWzYMKy/1121821-Youbike?node-id=0-1" target="_blank" class="text-[9px] tracking-widest uppercase py-1.5 px-3 border border-neutral-700 hover:border-yellow-500 hover:text-yellow-500 text-neutral-400 rounded transition duration-300 flex items-center gap-1 group">
+                    Open in Figma <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                  </a>
+                </div>
+                
+                <div class="w-full flex-1 min-h-[400px] md:min-h-[500px] rounded-2xl overflow-hidden border border-neutral-800 bg-[#1e1e1e] shadow-lg relative group">
+                  <iframe class="w-full h-full absolute top-0 left-0" src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/YR3GlMBilaXwTH3eWzYMKy/1121821-Youbike?node-id=0-1" allowfullscreen></iframe>
+                </div>
+                <p class="text-[10px] text-neutral-500 text-center tracking-widest mt-2">↑ 可直接於上方視窗滑動、點擊操作原型 ↑</p>
+              </div>
+            </div>
+
+            <div class="space-y-6 border-t border-neutral-900 pt-16">
+              <div class="flex justify-between items-center border-b border-neutral-900 pb-3">
+                <h4 class="text-xs uppercase tracking-[0.25em] text-neutral-500 font-semibold">— Persona & Journey Map</h4>
+                
+                <div class="flex gap-2 relative z-10">
+                  <button type="button" onclick="movePersona('prev')" class="w-8 h-8 flex items-center justify-center border border-neutral-700 rounded-full text-neutral-400 hover:text-black hover:bg-white transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                  </button>
+                  <button type="button" onclick="movePersona('next')" class="w-8 h-8 flex items-center justify-center border border-neutral-700 rounded-full text-neutral-400 hover:text-black hover:bg-white transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                  </button>
+                </div>
+              </div>
+              
+              <div class="w-full bg-[#121212]/30 border border-neutral-800 p-6 md:p-10 rounded-3xl flex items-center justify-center shadow-inner">
+                <div class="w-full aspect-[2.35/1] overflow-hidden rounded-2xl border border-neutral-900 bg-[#e8e8e8] shadow-[0_15px_40px_rgba(0,0,0,0.5)] relative">
+                  
+                  <div id="persona-track" class="flex w-full h-full transition-transform duration-500 ease-out" style="transform: translateX(0%);">
+                    
+                    <div class="w-full h-full shrink-0 group cursor-zoom-in" onclick="openLightboxSingle('./image/youbike_persona.png', 'Persona', '分析目標族群特徵。')">
+                      <img src="./image/youbike_persona.png" onerror="this.src='./image/UIUX.jpg'" class="w-full h-full object-cover md:object-contain transition-transform duration-1000 group-hover:scale-[1.02]" alt="Persona">
+                    </div>
+                    
+                    <div class="w-full h-full shrink-0 group cursor-zoom-in" onclick="openLightboxSingle('./image/youbike_journey.png', 'User Journey Map', '使用者旅程地圖與情緒曲線。')">
+                      <img src="./image/youbike_journey.png" onerror="this.src='./image/UIUX.jpg'" class="w-full h-full object-cover md:object-contain transition-transform duration-1000 group-hover:scale-[1.02]" alt="Journey Map">
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-8 border-t border-neutral-900 pt-16">
+              <div class="border-b border-neutral-900 pb-2">
+                <h4 class="text-xs uppercase tracking-[0.25em] text-neutral-500 font-semibold">— 痛點優化核心 / UX Analysis & Solutions</h4>
+              </div>
+              
+              <div class="grid grid-cols-1 gap-6">
+                <div class="bg-[#121212] border border-neutral-800 p-6 md:p-8 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 group hover:border-neutral-700 transition duration-300">
+                  <div class="space-y-2 md:w-5/12">
+                    <div class="flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.5)]"></span>
+                      <span class="font-mono text-[10px] tracking-widest text-neutral-500 uppercase">PAIN POINT 01</span>
+                    </div>
+                    <h5 class="text-base text-white font-medium">站點穩定度不明</h5>
+                    <p class="text-xs text-neutral-400 leading-relaxed">當使用者趕時間時，系統只提供即時車量，卻未提示站點的可靠程度，使使用者難以快速做出低風險選擇。</p>
+                  </div>
+                  
+                  <div class="hidden md:flex text-neutral-600 group-hover:text-yellow-500 transition duration-500 transform group-hover:translate-x-1 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                  </div>
+                  
+                  <div class="space-y-2 md:w-5/12 bg-yellow-500/5 border border-yellow-500/10 p-5 rounded-xl w-full">
+                    <span class="font-mono text-[10px] tracking-widest text-yellow-500 uppercase">SOLUTION</span>
+                    <h5 class="text-base text-yellow-400 font-medium">加入站點穩定度視覺提示</h5>
+                    <p class="text-xs text-neutral-400 leading-relaxed">在地圖上加入站點穩定度的視覺提示，讓使用者看到當下可借數量，也能快速判斷該站點是否容易被借光，降低白跑風險。</p>
+                  </div>
+                </div>
+
+                <div class="bg-[#121212] border border-neutral-800 p-6 md:p-8 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 group hover:border-neutral-700 transition duration-300">
+                  <div class="space-y-2 md:w-5/12">
+                    <div class="flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.5)]"></span>
+                      <span class="font-mono text-[10px] tracking-widest text-neutral-500 uppercase">PAIN POINT 02</span>
+                    </div>
+                    <h5 class="text-base text-white font-medium">決策需要自行預測</h5>
+                    <p class="text-xs text-neutral-400 leading-relaxed">使用者需自行預測抵達時是否仍有車可借，特別是在車輛流動快的區域。趕時間情境下，增加了心理負擔並降低決策效率。</p>
+                  </div>
+                  
+                  <div class="hidden md:flex text-neutral-600 group-hover:text-yellow-500 transition duration-500 transform group-hover:translate-x-1 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                  </div>
+                  
+                  <div class="space-y-2 md:w-5/12 bg-yellow-500/5 border border-yellow-500/10 p-5 rounded-xl w-full">
+                    <span class="font-mono text-[10px] tracking-widest text-yellow-500 uppercase">SOLUTION</span>
+                    <h5 class="text-base text-yellow-400 font-medium">降低使用者預測的負擔</h5>
+                    <p class="text-xs text-neutral-400 leading-relaxed">透過視覺提示與站點狀態整合，系統主動協助使用者判斷借車成功的可能性，減少使用者在趕時間情境下需要自行預測與猜想的情況。</p>
+                  </div>
+                </div>
+
+                <div class="bg-[#121212] border border-neutral-800 p-6 md:p-8 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 group hover:border-neutral-700 transition duration-300">
+                  <div class="space-y-2 md:w-5/12">
+                    <div class="flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.5)]"></span>
+                      <span class="font-mono text-[10px] tracking-widest text-neutral-500 uppercase">PAIN POINT 03</span>
+                    </div>
+                    <h5 class="text-base text-white font-medium">缺乏一眼可選的視覺提示</h5>
+                    <p class="text-xs text-neutral-400 leading-relaxed">當多個站點都符合基本借車條件時，缺乏明確視覺提示讓使用者快速選擇最可靠站點，需額外停留比較增加操作與認知成本。</p>
+                  </div>
+                  
+                  <div class="hidden md:flex text-neutral-600 group-hover:text-yellow-500 transition duration-500 transform group-hover:translate-x-1 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                  </div>
+                  
+                  <div class="space-y-2 md:w-5/12 bg-yellow-500/5 border border-yellow-500/10 p-5 rounded-xl w-full">
+                    <span class="font-mono text-[10px] tracking-widest text-yellow-500 uppercase">SOLUTION</span>
+                    <h5 class="text-base text-yellow-400 font-medium">一眼可選的站點</h5>
+                    <p class="text-xs text-neutral-400 leading-relaxed">透過顏色、圖示或強烈層級設計，讓地圖上的站點能快速區分可靠程度，幫助使用者在多個選項中一眼做出選擇。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-6 border-t border-neutral-900 pt-16">
+              <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end border-b border-neutral-900 pb-4 gap-2">
+                <h4 class="text-xs uppercase tracking-[0.25em] text-neutral-500 font-semibold">— 介面操作流程 / Interface Flow</h4>
+                <span class="text-[9px] text-yellow-500 font-mono tracking-wider bg-yellow-500/10 px-2 py-1 rounded border border-yellow-500/30">Drag sliders on Step 1 & 3 to compare Before/After</span>
+              </div>
+              
+              <div class="w-full overflow-x-auto pb-6 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                <div class="flex items-center gap-4 md:gap-6 min-w-[900px] lg:min-w-full">
+                  
+                  <div class="flex-1 shrink-0 snap-center space-y-4">
+                    <div class="text-center border-b border-neutral-900 pb-2">
+                      <span class="text-[10px] font-mono tracking-widest text-yellow-600 block mb-0.5">STEP 01</span>
+                      <p class="text-xs text-neutral-300 font-medium">開啟 APP</p>
+                    </div>
+                    <div id="wf-slider-1" class="relative w-full aspect-[9/19] rounded-2xl border border-neutral-800 bg-[#121212] overflow-hidden cursor-ew-resize group shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                      <img src="./image/wf_1_after.png" onerror="this.src='./image/UIUX.jpg'" class="absolute inset-0 w-full h-full object-cover pointer-events-none" alt="Step 1 After">
+                      <div id="wf-overlay-1" class="absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r border-yellow-500/80 shadow-[2px_0_10px_rgba(0,0,0,0.5)]">
+                        <img id="wf-before-1" src="./image/wf_1_before.jpg" onerror="this.src='./image/UIUX.jpg'" class="absolute top-0 left-0 h-full max-w-none object-cover pointer-events-none" alt="Step 1 Before">
+                      </div>
+                      <div id="wf-handle-1" class="absolute inset-y-0 left-1/2 w-0.5 bg-yellow-500/80 pointer-events-none -ml-[1px]">
+                         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-neutral-900 border-2 border-yellow-500 rounded-full flex items-center justify-center shadow-lg">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4" transform="rotate(90 12 12)"/></svg>
+                         </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="text-neutral-700 shrink-0 mt-8">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                  </div>
+
+                  <div class="flex-1 shrink-0 snap-center space-y-4">
+                    <div class="text-center border-b border-neutral-900 pb-2">
+                      <span class="text-[10px] font-mono tracking-widest text-neutral-500 block mb-0.5">STEP 02</span>
+                      <p class="text-xs text-neutral-300 font-medium">瀏覽地圖</p>
+                    </div>
+                    <div class="relative w-full aspect-[9/19] rounded-2xl border border-neutral-800 bg-[#121212] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                      <img src="./image/wf_2.png" onerror="this.src='./image/UIUX.jpg'" class="w-full h-full object-cover" alt="Step 2">
+                    </div>
+                  </div>
+
+                  <div class="text-neutral-700 shrink-0 mt-8">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                  </div>
+
+                  <div class="flex-1 shrink-0 snap-center space-y-4">
+                    <div class="text-center border-b border-neutral-900 pb-2">
+                      <span class="text-[10px] font-mono tracking-widest text-yellow-600 block mb-0.5">STEP 03</span>
+                      <p class="text-xs text-neutral-300 font-medium">點擊站點</p>
+                    </div>
+                    <div id="wf-slider-3" class="relative w-full aspect-[9/19] rounded-2xl border border-neutral-800 bg-[#121212] overflow-hidden cursor-ew-resize group shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                      <img src="./image/wf_3_after.png" onerror="this.src='./image/UIUX.jpg'" class="absolute inset-0 w-full h-full object-cover pointer-events-none" alt="Step 3 After">
+                      <div id="wf-overlay-3" class="absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r border-yellow-500/80 shadow-[2px_0_10px_rgba(0,0,0,0.5)]">
+                        <img id="wf-before-3" src="./image/wf_3_before.jpg" onerror="this.src='./image/UIUX.jpg'" class="absolute top-0 left-0 h-full max-w-none object-cover pointer-events-none" alt="Step 3 Before">
+                      </div>
+                      <div id="wf-handle-3" class="absolute inset-y-0 left-1/2 w-0.5 bg-yellow-500/80 pointer-events-none -ml-[1px]">
+                         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-neutral-900 border-2 border-yellow-500 rounded-full flex items-center justify-center shadow-lg">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4" transform="rotate(90 12 12)"/></svg>
+                         </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="text-neutral-700 shrink-0 mt-8">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                  </div>
+
+                  <div class="flex-1 shrink-0 snap-center space-y-4">
+                    <div class="text-center border-b border-neutral-900 pb-2">
+                      <span class="text-[10px] font-mono tracking-widest text-neutral-500 block mb-0.5">STEP 04</span>
+                      <p class="text-xs text-neutral-300 font-medium">前往借車</p>
+                    </div>
+                    <div class="relative w-full aspect-[9/19] rounded-2xl border border-neutral-800 bg-[#121212] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                      <img src="./image/wf_4.png" onerror="this.src='./image/UIUX.jpg'" class="w-full h-full object-cover" alt="Step 4">
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-6 border-t border-neutral-900 pt-16">
+              <div class="border-b border-neutral-900 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+                <h4 class="text-xs uppercase tracking-[0.25em] text-neutral-500 font-semibold">— 設計系統與元件規範 / Design System</h4>
+                
+                <div class="flex gap-2 relative z-10">
+                  <button type="button" onclick="changeUiuxDsTab('system')" id="btn-uiux-ds-system" class="px-4 py-2 text-[10px] tracking-widest border border-white rounded-full text-white bg-white/10 transition duration-300">SYSTEM ASSETS</button>
+                  <button type="button" onclick="changeUiuxDsTab('spacing')" id="btn-uiux-ds-spacing" class="px-4 py-2 text-[10px] tracking-widest border border-neutral-700 rounded-full text-neutral-400 hover:text-white transition duration-300">COMPONENTS SPACING</button>
+                </div>
+              </div>
+              
+              <div class="relative w-full min-h-[250px] md:min-h-[350px] overflow-hidden rounded-3xl border border-neutral-800 bg-[#121212]/50 shadow-lg flex items-center justify-center p-8 md:p-12">
+                <img id="uiux-ds-img" src="./image/youbike_ds_system.png" onerror="this.src='./image/UIUX.jpg'" class="w-auto max-h-[300px] md:max-h-[450px] max-w-full object-contain transition-opacity duration-300" alt="Design System 展示">
+              </div>
+            </div>
+
+          </div>
+        `;
+        
+        // 延遲初始化多重滑桿 (綁定第1格與第3格)
+        setTimeout(initMultipleUiuxSliders, 100);
+      }
+      else {
+        contentArea.innerHTML = `
+          <div class="text-center py-20">
+            <h3 class="text-2xl font-light mb-4">專案詳情建置中</h3>
+            <p class="text-sm text-neutral-500">這個專案的多圖畫冊頁面正在規劃設計中，敬請期待。</p>
+          </div>
+        `;
+      }
+
+      // 開啟詳情頁遮罩
+      detailView.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden'); // 鎖定背景捲軸
+      setTimeout(() => {
+        detailView.classList.add('opacity-100');
+      }, 50);
+    }
+
+    // 💡 POP-SYNC 專屬多圖滑軌封裝方法 (包含黑膠Mockup與3張海報，共4張原圖切換)
+    function openPopSyncGallery(startIndex = 0) {
+      const popSyncData = [
+        { src: './image/pop_mockup.jpg', title: 'POP-SYNC 實體黑膠唱機與雙裝卡套 Mockup', desc: '結合半透明膠盒與高對比波普印刷的特別收錄版唱片套裝。' },
+        { src: './image/sungho.jpg', title: 'POP-SYNC Concept Poster - SUNGHO', desc: 'SUNGHO 綠色概念海報 ─ 實像解構與向量幾何。' },
+        { src: './image/leehan.jpg', title: 'POP-SYNC Concept Poster - LEEHAN', desc: 'LEEHAN 橘紅色概念海報 ─ 雙重色彩虛實交錯對位。' },
+        { src: './image/mjh.jpg', title: 'POP-SYNC Concept Poster - JAEHYUN', desc: 'JAEHYUN 寶藍色概念海報 ─ 鄰家少年感街頭數位美學。' }
+      ];
+      openLightbox(popSyncData, startIndex);
+    }
+
+    // 💡 下方唱片周邊專用的 4 張多圖滑軌方法 (包含黑膠Mockup與3張海報，到時候可以自行換成別的周邊照片路徑)
+    function openPopSyncMerchGallery(startIndex = 0) {
+      const merchData = [
+        { src: './image/pop_mockup.jpg', title: 'POP-SYNC 黑膠唱機與唱片'},
+        { src: './image/pop3.jpg', title: 'POP-SYNC Concept Poster - SUNGHO'},
+        { src: './image/pop2.jpg', title: 'POP-SYNC Concept Poster - LEEHAN' },
+        { src: './image/pop.jpg', title: 'POP-SYNC Concept Poster - JAEHYUN'}
+      ];
+      openLightbox(merchData, startIndex);
+    }
+
+    // 💡 全新：《被修補者》專屬實體周邊多圖滑動藝廊
+    function openRepairedMerchGallery(startIndex = 0) {
+      const repairedMerchData = [
+        { src: './image/螢幕擷取畫面 2026-06-03 220828.jpg', title: '《被修補者》實體手工周邊展示', desc: '包含手工概念手冊、角色徽章、膠捲紙膠帶與面部近照。' },
+        { src: './image/螢幕擷取畫面 2026-06-03 220819.jpg', title: 'No.01 Sage 塞吉 與閣樓的原作背景插畫', desc: '在塵封已久的閣樓角落，手繪細緻紋理刻畫，充滿溫潤人文溫度。' },
+        { src: './image/螢幕擷取畫面 2026-06-03 220824.jpg', title: 'No.02 Toffee 托吉 與 No.03 Puzz 帕茲 造型設定稿', desc: '展現完整的正、背、側面三維設定，以及鈕扣與異材質補丁特寫。' }
+      ];
+      openLightbox(repairedMerchData, startIndex);
+    }
+
+    function closeProjectDetail() {
+      const detailView = document.getElementById('project-detail-view');
+      if (!detailView || detailView.classList.contains('hidden')) return;
+
+      detailView.classList.remove('opacity-100');
+      setTimeout(() => {
+        detailView.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden'); // 解鎖滾動
+      }, 500);
+    }
+
+    // 色彩計畫點擊複製 Hex 功能
+    function copyHex(hexValue) {
+      const el = document.createElement('textarea');
+      el.value = hexValue;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      
+      const logo = document.getElementById('nav-logo');
+      logo.textContent = `已複製色號 ${hexValue} !`;
+      logo.style.color = '#38bdf8'; // 天空藍
+      setTimeout(() => {
+        logo.textContent = "陳品霓";
+        logo.style.color = 'var(--text-primary)';
+      }, 2000);
+    }
+    // ==========================================
+    // 💡 幾何畸變：標本控制面板系統 (雙軸控制)
+    // ==========================================
+    let currentGeoShapeIndex = 0; // 0:方, 1:圓, 2:三角
+    let currentGeoState = 'color'; // 'line', 'gray', 'color'
+
+    const geoShapesData = [
+      { prefix: '方', label: 'NO.01 — SQUARE' },
+      { prefix: '圓', label: 'NO.02 — CIRCLE' },
+      { prefix: '三角', label: 'NO.03 — TRIANGLE' }
+    ];
+
+    const geoStateData = {
+      'line': '線稿',
+      'gray': '灰階',
+      'color': '彩色'
+    };
+
+    // 核心：更新畫面顯示
+    function updateGeoDisplay() {
+      const img = document.getElementById('geo-display-img');
+      const shapeLabel = document.getElementById('geo-shape-label');
+      
+      const currentShape = geoShapesData[currentGeoShapeIndex];
+      const currentStateName = geoStateData[currentGeoState];
+
+      // 1. 圖片淡出
+      img.style.opacity = '0';
+
+      // 2. 延遲換圖與文字
+      setTimeout(() => {
+        img.src = `./image/${currentShape.prefix}_${currentStateName}.png`;
+        shapeLabel.textContent = currentShape.label;
+        
+        // 換完後淡入
+        img.style.opacity = '1';
+      }, 250);
+
+      // 3. 更新按鈕發光狀態
+      updateGeoTabStyles();
+    }
+
+    // 點擊：切換形狀 (左右箭頭)
+    function changeGeoShape(direction) {
+      if (direction === 'next') {
+        currentGeoShapeIndex = (currentGeoShapeIndex + 1) % 3;
+      } else if (direction === 'prev') {
+        currentGeoShapeIndex = (currentGeoShapeIndex - 1 + 3) % 3;
+      }
+      updateGeoDisplay();
+    }
+
+    // 點擊：切換繪製階段 (上方標籤)
+    function changeGeoTab(state) {
+      currentGeoState = state;
+      updateGeoDisplay();
+    }
+
+    // 輔助：更新標籤按鈕樣式
+    function updateGeoTabStyles() {
+      const btnLine = document.getElementById('btn-geo-line');
+      const btnGray = document.getElementById('btn-geo-gray');
+      const btnColor = document.getElementById('btn-geo-color');
+
+      if (!btnLine || !btnGray || !btnColor) return;
+
+      const defaultClass = "px-3 md:px-4 py-2 text-[9px] md:text-[10px] tracking-widest border border-neutral-700 rounded-full text-neutral-400 hover:text-white transition duration-300 relative z-10";
+      const activeClass = "px-3 md:px-4 py-2 text-[9px] md:text-[10px] tracking-widest border border-white rounded-full text-white bg-white/10 transition duration-300 relative z-10";
+
+      btnLine.className = currentGeoState === 'line' ? activeClass : defaultClass;
+      btnGray.className = currentGeoState === 'gray' ? activeClass : defaultClass;
+      btnColor.className = currentGeoState === 'color' ? activeClass : defaultClass;
+    }
+    // ==========================================
+    // 💡 不速之客 (3D 動畫) 專屬互動控制邏輯
+    // ==========================================
+    let animSliderActive = false;
+    let currentStoryboardStep = 0;
+    const maxStoryboardSteps = 3; // 總共6張圖，每次主畫面塞滿顯示3張，最多往前走3步
+
+    // 1. 2-Way 光影對比滑桿核心控制
+    function initAnimLightSlider() {
+      const slider = document.getElementById('anim-light-slider');
+      const overlay = document.getElementById('anim-light-overlay');
+      const handle = document.getElementById('anim-light-handle');
+      const beforeImg = document.getElementById('anim-light-before-img');
+
+      if (!slider || !overlay || !handle || !beforeImg) return;
+
+      // 限制白模內圖寬度等同於外層容器
+      const updateWidth = () => {
+        beforeImg.style.width = slider.offsetWidth + 'px';
+      };
+      updateWidth();
+      window.addEventListener('resize', updateWidth);
+
+      const slideMove = (e) => {
+        if (!animSliderActive) return;
+        let clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+        const rect = slider.getBoundingClientRect();
+        let x = clientX - rect.left;
+        x = Math.max(0, Math.min(x, rect.width));
+        const pct = (x / rect.width) * 100;
+        
+        overlay.style.width = pct + '%';
+        handle.style.left = pct + '%';
+      };
+
+      slider.addEventListener('mousedown', () => animSliderActive = true);
+      slider.addEventListener('touchstart', () => animSliderActive = true, { passive: true });
+      window.addEventListener('mouseup', () => animSliderActive = false);
+      window.addEventListener('touchend', () => animSliderActive = false);
+      window.addEventListener('mousemove', slideMove);
+      window.addEventListener('touchmove', slideMove, { passive: true });
+    }
+
+    // 2. 資產檢視器切換核心 (點擊選單流暢換圖)
+    function inspectAsset(index, namePrefix) {
+      const img = document.getElementById('asset-inspector-img');
+      if (!img) return;
+
+      // 圖片原地淡出換圖淡入
+      img.style.opacity = '0';
+      setTimeout(() => {
+        img.src = `./image/資產_${namePrefix}.png`;
+        img.style.opacity = '1';
+      }, 200);
+
+      // 更新側邊按鈕點亮與褪色樣式
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`btn-asset-${i}`);
+        if (!btn) continue;
+        if (i === index) {
+          btn.className = "w-full text-left p-4 rounded-xl border border-white text-white bg-white/5 transition duration-300 flex justify-between items-center group relative z-10";
+          btn.querySelector('span').className = "text-[10px] font-mono block text-orange-400 mb-0.5";
+        } else {
+          btn.className = "w-full text-left p-4 rounded-xl border border-neutral-800 text-neutral-400 hover:text-white hover:bg-white/5 transition duration-300 flex justify-between items-center group relative z-10";
+          btn.querySelector('span').className = "text-[10px] font-mono block text-neutral-500 mb-0.5 group-hover:text-orange-400 transition";
+        }
+      }
+    }
+
+    // 3. 水平橫式分鏡卡片滑動控制 (自動計算寬度平移)
+    function resetStoryboardPosition() {
+      currentStoryboardStep = 0;
+      const track = document.getElementById('storyboard-track');
+      if (track) track.style.transform = 'translateX(0px)';
+    }
+
+    function moveStoryboard(direction) {
+      const track = document.getElementById('storyboard-track');
+      if (!track) return;
+
+      const cards = track.children;
+      if (cards.length === 0) return;
+      
+      // 計算單張卡片實際包含的外距平移距離 (卡片寬度 + gap空間 16px)
+      const cardDistance = cards[0].offsetWidth + 16; 
+
+      if (direction === 'next') {
+        if (currentStoryboardStep < maxStoryboardSteps) {
+          currentStoryboardStep++;
+        } else {
+          currentStoryboardStep = 0; // 到底後循環回第 1 頁
+        }
+      } else if (direction === 'prev') {
+        if (currentStoryboardStep > 0) {
+          currentStoryboardStep--;
+        } else {
+          currentStoryboardStep = maxStoryboardSteps; // 循環回最後一頁
+        }
+      }
+
+      track.style.transform = `translateX(-${currentStoryboardStep * cardDistance}px)`;
+    }
+    // 💡 4. 皮諾 (Pino) 角色四視角切換器
+    function changePinoView(view) {
+      const img = document.getElementById('pino-view-img');
+      const badge = document.getElementById('pino-view-badge');
+      
+      if (!img || !badge) return;
+
+      // 未點擊時的灰色樣式
+      const defaultClass = "flex-1 py-1.5 text-[10px] tracking-widest border border-neutral-700 text-neutral-400 hover:text-white rounded-lg transition duration-300";
+      // 點擊後的橘色發光樣式
+      const activeClass = "flex-1 py-1.5 text-[10px] tracking-widest border border-orange-400/50 bg-orange-400/10 text-orange-400 rounded-lg transition duration-300";
+
+      // 1. 重置所有按鈕
+      ['front', 'side', 'back', 'wireframe'].forEach(v => {
+        const btn = document.getElementById(`btn-pino-${v}`);
+        if(btn) btn.className = defaultClass;
+      });
+
+      // 2. 點亮點擊的按鈕
+      const activeBtn = document.getElementById(`btn-pino-${view}`);
+      if (activeBtn) activeBtn.className = activeClass;
+
+      // 3. 圖片淡出
+      img.style.opacity = '0';
+      
+      // 4. 延遲換圖與更新徽章標籤
+      setTimeout(() => {
+        if (view === 'front') {
+          // ⚠️ 請確保有把這張圖放進 image 資料夾
+          img.src = './image/皮諾_主視.png';
+          badge.textContent = 'FRONT VIEW';
+        } else if (view === 'side') {
+          // ⚠️ 請確保有把這張圖放進 image 資料夾
+          img.src = './image/皮諾_側視.png';
+          badge.textContent = 'SIDE VIEW';
+        } else if (view === 'back') {
+          // ⚠️ 請確保有把這張圖放進 image 資料夾
+          img.src = './image/皮諾_後視.png';
+          badge.textContent = 'BACK VIEW';
+        } else if (view === 'wireframe') {
+          // ⚠️ 請確保有把這張圖放進 image 資料夾
+          img.src = './image/皮諾_框線.png';
+          badge.textContent = 'WIREFRAME';
+        }
+        
+        // 換圖後淡入
+        img.style.opacity = '1';
+      }, 200);
+    }
+    // ==========================================
+    // 💡 UI/UX YouBike App 專屬互動控制邏輯
+    // ==========================================
+
+    // 1. 同時初始化多個直式 UI/UX 對比滑桿 (Step 1 與 Step 3)
+    function initMultipleUiuxSliders() {
+      // 指定我們要綁定的滑桿編號
+      const sliderIds = ['1', '3'];
+
+      sliderIds.forEach(id => {
+        const slider = document.getElementById(`wf-slider-${id}`);
+        const overlay = document.getElementById(`wf-overlay-${id}`);
+        const handle = document.getElementById(`wf-handle-${id}`);
+        const beforeImg = document.getElementById(`wf-before-${id}`);
+
+        if (!slider || !overlay || !handle || !beforeImg) return;
+
+        let active = false;
+
+        // 確保 Before 內圖寬度永遠等於外層容器
+        const updateWidth = () => {
+          beforeImg.style.width = slider.offsetWidth + 'px';
+        };
+        updateWidth();
+        window.addEventListener('resize', updateWidth);
+
+        const slideMove = (e) => {
+          if (!active) return;
+          let clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+          const rect = slider.getBoundingClientRect();
+          let x = clientX - rect.left;
+          x = Math.max(0, Math.min(x, rect.width));
+          const pct = (x / rect.width) * 100;
+          
+          overlay.style.width = pct + '%';
+          handle.style.left = pct + '%';
+        };
+
+        slider.addEventListener('mousedown', () => active = true);
+        slider.addEventListener('touchstart', () => active = true, { passive: true });
+        window.addEventListener('mouseup', () => active = false);
+        window.addEventListener('touchend', () => active = false);
+        window.addEventListener('mousemove', slideMove);
+        window.addEventListener('touchmove', slideMove, { passive: true });
+      });
+    }
+
+    // 2. Design System 標籤選單切換
+    function changeUiuxDsTab(tabId) {
+      const img = document.getElementById('uiux-ds-img');
+      const btnSystem = document.getElementById('btn-uiux-ds-system');
+      const btnSpacing = document.getElementById('btn-uiux-ds-spacing');
+
+      if (!img || !btnSystem || !btnSpacing) return;
+
+      const defaultClass = "px-4 py-2 text-[10px] tracking-widest border border-neutral-700 rounded-full text-neutral-400 hover:text-white transition duration-300 relative z-10";
+      const activeClass = "px-4 py-2 text-[10px] tracking-widest border border-white rounded-full text-white bg-white/10 transition duration-300 relative z-10";
+
+      // 更新按鈕外觀
+      btnSystem.className = tabId === 'system' ? activeClass : defaultClass;
+      btnSpacing.className = tabId === 'spacing' ? activeClass : defaultClass;
+
+      // 換圖過渡動畫
+      img.style.opacity = '0';
+      setTimeout(() => {
+        if (tabId === 'system') {
+          // ⚠️ 請確保圖檔存為 youbike_ds_system.png
+          img.src = './image/youbike_ds_system.png';
+        } else if (tabId === 'spacing') {
+          // ⚠️ 請確保圖檔存為 youbike_ds_spacing.png
+          img.src = './image/youbike_ds_spacing.png';
+        }
+        img.style.opacity = '1';
+      }, 200);
+    }
+    // 3. Persona & Journey Map 雙圖輪播控制
+    let currentPersonaStep = 0;
+
+    function movePersona(direction) {
+      const track = document.getElementById('persona-track');
+      if (!track) return;
+      
+      // 因為只有兩張圖，所以上限是 2
+      if (direction === 'next') {
+        currentPersonaStep = (currentPersonaStep + 1) % 2; 
+      } else if (direction === 'prev') {
+        currentPersonaStep = (currentPersonaStep - 1 + 2) % 2;
+      }
+      
+      // 每次平移 100% 的寬度
+      track.style.transform = `translateX(-${currentPersonaStep * 100}%)`;
+    }
+  </script>
+</body>
+</html>
